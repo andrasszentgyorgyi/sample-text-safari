@@ -1,0 +1,26 @@
+[System.Serializable]
+public class AnimalStats
+{
+    public float hunger;
+    public float thirst;
+    public float age;
+    public float maxAge;
+
+    public float hungerRate;
+    public float thirstRate;
+
+    public AnimalStats()
+    {
+        hunger = 0f;
+        thirst = 0f;
+        age = 0f;
+        maxAge = 100f;
+        hungerRate = 5f;
+        thirstRate = 4f;
+    }
+
+    public bool IsHungry => hunger >= 50f;
+    public bool IsThirsty => thirst >= 50f;
+    public bool IsFull => hunger <= 0f;
+    public bool IsHydrated => thirst <= 0f;
+}

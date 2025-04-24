@@ -21,6 +21,9 @@ public class TimeController : MonoBehaviour
     public bool isRunning = false;
     public bool isPaused = false;
 
+    public delegate void HourPassed();
+    public static event HourPassed OnHourPassed;
+
     void Awake()
     {
         // Singleton inicializálás
@@ -41,10 +44,13 @@ public class TimeController : MonoBehaviour
         float delta = Time.deltaTime * (int)currentSpeed;
         timeAccumulator += delta;
 
+
         while (timeAccumulator >= realSecondsPerGameHour)
         {
             gameHours++;
             timeAccumulator -= realSecondsPerGameHour;
+
+            OnHourPassed?.Invoke();
 
             if (gameHours >= 24f)
             {
