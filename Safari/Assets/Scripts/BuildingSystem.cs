@@ -10,7 +10,7 @@ public class BuildingSystem : MonoBehaviour
     private Grid grid;
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private TileBase tilebase;
-    public GameObject prefab;
+    //public GameObject prefab;
 
 
 
@@ -26,16 +26,18 @@ public class BuildingSystem : MonoBehaviour
 
     private void Update()
     {
+        /*
         if (Input.GetKeyDown(KeyCode.X))
         {
             initWithObject(prefab);
         }
+        */
 
         if (!objectToPlace)
         {
             return;
         }
-
+        
 
         if (Input.GetMouseButtonDown(0))
         {
