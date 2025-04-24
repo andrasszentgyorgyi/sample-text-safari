@@ -1,0 +1,157 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public class BuildingSystem : MonoBehaviour
+{
+    public static BuildingSystem buildsys;
+
+    public GridLayout gridlayout;
+    private Grid grid;
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private TileBase tilebase;
+    //public GameObject prefab;
+
+
+
+    private PlaceableObject objectToPlace;
+
+
+    private void Awake()
+    {
+        buildsys = this;
+        grid = gridlayout.gameObject.GetComponent<Grid>();
+
+    }
+
+    private void Update()
+    {
+        /*
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            initWithObject(prefab);
+        }
+        */
+
+        if (!objectToPlace)
+        {
+            return;
+        }
+        
+
+        if (Input.GetMouseButtonDown(0))
+        {
+
+            if (TrytoPlace(objectToPlace))
+            {
+                objectToPlace.place();
+            }
+            else
+            {
+                Destroy(objectToPlace.gameObject);
+            }
+            objectToPlace = null;
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Destroy(objectToPlace.gameObject);
+            objectToPlace = null;
+        }
+
+    }
+
+    public static Vector3 getMouseWorldPosition()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit raycasthit))
+        {
+            return raycasthit.point;
+        }
+        return Vector3.zero;
+    }
+
+    public Vector3 SnapToGrid(Vector3 pos)
+    {
+        Vector3Int cellpos = gridlayout.WorldToCell(pos);
+        return grid.GetCellCenterWorld(cellpos);
+    }
+
+    private static TileBase[] GetTilesBlock(BoundsInt area, Tilemap tilemap)
+    {
+        TileBase[] array = new TileBase[area.size.x * area.size.y * area.size.z];
+        int counter = 0;
+
+        foreach (var v in area.allPositionsWithin)
+        {
+            Vector3Int pos = new Vector3Int(v.x, v.y, 0);
+            array[counter] = tilemap.GetTile(pos);
+            counter++;
+        }
+        return array;
+    }
+
+    public void initWithObject(GameObject prefab)
+    {
+        if (objectToPlace) return;
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+           
+            Vector3 hoverPoint = hit.point;
+
+            GameObject obj = Instantiate(prefab, SnapToGrid(hoverPoint), Quaternion.identity);
+            objectToPlace = obj.GetComponent<PlaceableObject>();
+            obj.AddComponent<ObjectDrag>();
+        }
+
+    }
+
+    private bool TrytoPlace(PlaceableObject placeableObject)
+    {
+        BoundsInt area = new BoundsInt(
+            gridlayout.WorldToCell(objectToPlace.getStartPos()),
+            placeableObject.Size
+            );
+        // area.position = gridlayout.WorldToCell(objectToPlace.getStartPos());
+        // area.size = new Vector3Int(area.size.x + 2, area.size.y + 2, area.size.z);
+
+        TileBase[] baseArray = GetTilesBlock(area, tilemap);
+        Vector3Int[] positions = new Vector3Int[baseArray.Length];
+
+        int counter = 0;
+        foreach (var v in area.allPositionsWithin)
+        {
+            Vector3Int pos = new Vector3Int(v.x, v.y, 0);
+            positions[counter] = pos;
+            counter++;
+        }
+
+        for (int i = 0; i < baseArray.Length; i++)
+        {
+            if (baseArray[i] == tilebase)
+            {
+                return false;
+            }
+        }
+        for (int i = 0; i < baseArray.Length; i++)
+        {
+            if (baseArray[i] == tilebase)
+            {
+                return false;
+            }
+            else
+            {
+                // baseArray[i] = tilebase;
+                tilemap.SetTile(positions[i], tilebase);
+
+            }
+        }
+
+        return true;
+    }
+
+    
+
+}
