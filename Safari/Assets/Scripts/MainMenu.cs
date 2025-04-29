@@ -3,8 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+
+    public TMPro.TMP_InputField nameInput;
     public void PlayGame()
     {
+        GameManager.Instance.PlayerName = nameInput.text;
         // Load the next scene
         SceneManager.LoadScene(1);
     }
