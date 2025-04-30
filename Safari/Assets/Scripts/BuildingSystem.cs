@@ -98,15 +98,21 @@ public class BuildingSystem : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
-           
             Vector3 hoverPoint = hit.point;
 
             GameObject obj = Instantiate(prefab, SnapToGrid(hoverPoint), Quaternion.identity);
             objectToPlace = obj.GetComponent<PlaceableObject>();
             obj.AddComponent<ObjectDrag>();
-        }
 
+            // 🚨 Connect this road if it has a connector
+            RoadConnector connector = obj.GetComponent<RoadConnector>();
+            if (connector != null)
+            {
+                connector.AutoConnect();
+            }
+        }
     }
+
 
     private bool TrytoPlace(PlaceableObject placeableObject)
     {
