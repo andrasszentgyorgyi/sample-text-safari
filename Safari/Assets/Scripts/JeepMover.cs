@@ -30,17 +30,21 @@ public class JeepMover : MonoBehaviour
     void SetNextRoad()
     {
         nextRoad = RoadNetwork.FindNextRoad(currentRoad, travelDirection);
+
         if (nextRoad == null)
         {
-            // Reverse direction if dead end
+            // Dead end — turn around
             travelDirection = ReverseDirection(travelDirection);
             nextRoad = RoadNetwork.FindNextRoad(currentRoad, travelDirection);
-            if (nextRoad == null) return; // totally stuck
         }
 
-        targetPos = nextRoad.transform.position;
-        transform.LookAt(targetPos);
+        if (nextRoad != null)
+        {
+            targetPos = nextRoad.GetConnectorWorldPosition(travelDirection);
+            transform.LookAt(targetPos);
+        }
     }
+
 
     RoadConnector.Direction ReverseDirection(RoadConnector.Direction dir)
     {
