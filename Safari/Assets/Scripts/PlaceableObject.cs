@@ -51,4 +51,10 @@ public class PlaceableObject : MonoBehaviour
         //put here stuff to happen on place
     }
 
+    public void RecalculateSize()
+    {
+        getColliderVertexPosLocal();
+        calcSizeInCells();
+    }
+
 }
