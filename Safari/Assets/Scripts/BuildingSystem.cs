@@ -120,6 +120,7 @@ public class BuildingSystem : MonoBehaviour
             gridlayout.WorldToCell(objectToPlace.getStartPos()),
             placeableObject.Size
             );
+        Debug.Log($"Placement BoundsInt: pos={area.position}, size={area.size}");
         // area.position = gridlayout.WorldToCell(objectToPlace.getStartPos());
         // area.size = new Vector3Int(area.size.x + 2, area.size.y + 2, area.size.z);
 
