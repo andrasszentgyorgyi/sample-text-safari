@@ -17,6 +17,9 @@ public class RoadConnector : MonoBehaviour
 
     public bool isStartingRoad = false;
 
+    public bool isEndingRoad = false;
+    
+
     private void OnEnable()
     {
         RoadNetwork.RegisterRoad(this);
