@@ -205,6 +205,10 @@ MonoBehaviour:
     connectionPoint: {fileID: 7819386578275089063}
   - direction: 2
     connectionPoint: {fileID: 7414257071834332159}
+  - direction: 2
+    connectionPoint: {fileID: 7819386578275089063}
+  - direction: 3
+    connectionPoint: {fileID: 7414257071834332159}
   next: {fileID: 0}
   previous: {fileID: 0}
   isStartingRoad: 0

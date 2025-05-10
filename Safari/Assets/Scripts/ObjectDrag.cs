@@ -3,7 +3,7 @@ using UnityEngine;
 public class ObjectDrag : MonoBehaviour
 {
     private Vector3 offset;
-    private float currentRotation = 0f;
+    //private float currentRotation = 0f;
 
     private void OnMouseDown()
     {
