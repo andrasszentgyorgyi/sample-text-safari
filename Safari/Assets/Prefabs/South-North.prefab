@@ -42,7 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7414257071834332159}
   m_Layer: 0
-  m_Name: Connector_Backward
+  m_Name: Connector_Entry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57,7 +57,7 @@ Transform:
   m_GameObject: {fileID: 7359283476504853794}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -75,10 +75,10 @@ GameObject:
   - component: {fileID: 1450791867214853198}
   - component: {fileID: 5954309984511266129}
   - component: {fileID: 2248085470600948483}
-  - component: {fileID: 8212179934110699637}
-  - component: {fileID: 6456343713496558239}
+  - component: {fileID: 424316957848888285}
+  - component: {fileID: 2308287976119809287}
   m_Layer: 0
-  m_Name: North-South
+  m_Name: South-North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -176,7 +176,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8212179934110699637
+--- !u!114 &424316957848888285
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6204d4c8156d3e74087fb40fc9b89cba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6456343713496558239
+--- !u!114 &2308287976119809287
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -201,10 +201,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connectors:
-  - direction: 0
-    connectionPoint: {fileID: 7819386578275089063}
   - direction: 1
     connectionPoint: {fileID: 7414257071834332159}
+  - direction: 0
+    connectionPoint: {fileID: 7819386578275089063}
   next: {fileID: 0}
   previous: {fileID: 0}
   isStartingRoad: 0
@@ -305,7 +305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7819386578275089063}
   m_Layer: 0
-  m_Name: Connector_Forward
+  m_Name: Connector_Exit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -320,7 +320,7 @@ Transform:
   m_GameObject: {fileID: 8659353331628706026}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

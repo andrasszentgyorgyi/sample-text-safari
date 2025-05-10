@@ -10,12 +10,12 @@ public class JeepManager : MonoBehaviour
 
         if (startingRoad != null)
         {
-            Vector3 spawnPos = startingRoad.GetConnectorWorldPosition(RoadConnector.Direction.Forward);
+            Vector3 spawnPos = startingRoad.GetConnectorPosition(RoadConnector.Direction.North);
             GameObject jeep = Instantiate(jeepPrefab, spawnPos, Quaternion.identity);
 
             JeepMover mover = jeep.GetComponent<JeepMover>();
             mover.currentRoad = startingRoad;
-            mover.travelDirection = RoadConnector.Direction.Forward;
+            mover.travelDirection = RoadConnector.Direction.North;
         }
         else
         {

@@ -40,7 +40,17 @@ public class JeepMover : MonoBehaviour
 
         if (nextRoad != null)
         {
-            targetPos = nextRoad.GetConnectorWorldPosition(travelDirection);
+            // Find which connector is NOT the one we just came through
+            foreach (var conn in nextRoad.connectors)
+            {
+                if (conn.direction != RoadNetwork.Opposite(travelDirection))
+                {
+                    travelDirection = conn.direction;
+                    break;
+                }
+            }
+
+            targetPos = nextRoad.GetConnectorPosition(travelDirection);
             transform.LookAt(targetPos);
         }
     }
@@ -50,10 +60,10 @@ public class JeepMover : MonoBehaviour
     {
         return dir switch
         {
-            RoadConnector.Direction.Forward => RoadConnector.Direction.Backward,
-            RoadConnector.Direction.Backward => RoadConnector.Direction.Forward,
-            RoadConnector.Direction.Left => RoadConnector.Direction.Right,
-            RoadConnector.Direction.Right => RoadConnector.Direction.Left,
+            RoadConnector.Direction.North => RoadConnector.Direction.South,
+            RoadConnector.Direction.South => RoadConnector.Direction.North,
+            RoadConnector.Direction.West => RoadConnector.Direction.East,
+            RoadConnector.Direction.East => RoadConnector.Direction.West,
             _ => dir
         };
     }

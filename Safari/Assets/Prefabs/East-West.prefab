@@ -42,7 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7414257071834332159}
   m_Layer: 0
-  m_Name: Connector_Backward
+  m_Name: Connector_Exit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,8 +75,8 @@ GameObject:
   - component: {fileID: 1450791867214853198}
   - component: {fileID: 5954309984511266129}
   - component: {fileID: 2248085470600948483}
-  - component: {fileID: 8212179934110699637}
-  - component: {fileID: 6456343713496558239}
+  - component: {fileID: 2143696258914338842}
+  - component: {fileID: 2970730064881880036}
   m_Layer: 0
   m_Name: East-West
   m_TagString: Untagged
@@ -176,7 +176,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8212179934110699637
+--- !u!114 &2143696258914338842
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6204d4c8156d3e74087fb40fc9b89cba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6456343713496558239
+--- !u!114 &2970730064881880036
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -201,9 +201,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connectors:
-  - direction: 0
+  - direction: 3
     connectionPoint: {fileID: 7819386578275089063}
-  - direction: 1
+  - direction: 2
     connectionPoint: {fileID: 7414257071834332159}
   next: {fileID: 0}
   previous: {fileID: 0}
@@ -305,7 +305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7819386578275089063}
   m_Layer: 0
-  m_Name: Connector_Forward
+  m_Name: Connector_Entry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
