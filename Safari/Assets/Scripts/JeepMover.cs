@@ -6,8 +6,32 @@ public class JeepMover : MonoBehaviour
     public RoadConnector.Direction travelDirection;
     public float speed = 3f;
 
+    private bool _isPaused;
+
+    public bool isPaused
+    {
+        get => _isPaused;
+        set
+        {
+            _isPaused = value;
+
+            // Freeze Rigidbody if present
+            if (rb != null)
+            {
+                rb.isKinematic = value;
+            }
+        }
+    }
+
     private RoadConnector nextRoad;
     private Vector3 targetPos;
+
+    private Rigidbody rb;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     void Start()
     {
@@ -16,6 +40,8 @@ public class JeepMover : MonoBehaviour
 
     void Update()
     {
+        if (isPaused) return;
+
         if (nextRoad == null) return;
 
         transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
@@ -27,33 +53,54 @@ public class JeepMover : MonoBehaviour
         }
     }
 
-    void SetNextRoad()
+    private void SetNextRoad()
     {
+        // Try continuing forward
         nextRoad = RoadNetwork.FindNextRoad(currentRoad, travelDirection);
 
         if (nextRoad == null)
         {
-            // Dead end — turn around
-            travelDirection = ReverseDirection(travelDirection);
+            // If no forward path, flip direction and try again
+            travelDirection = RoadNetwork.Opposite(travelDirection);
             nextRoad = RoadNetwork.FindNextRoad(currentRoad, travelDirection);
         }
 
-        if (nextRoad != null)
+        if (nextRoad == null)
         {
-            targetPos = nextRoad.GetConnectorWorldPosition(travelDirection);
-            transform.LookAt(targetPos);
+            // If still no path, flip back to original direction and just continue anyway
+            Debug.LogWarning($"{gameObject.name}: Dead end! Turning back forcefully.");
+            travelDirection = RoadNetwork.Opposite(travelDirection);
+            return;
         }
+
+        // Figure out which connector we just entered
+        RoadConnector.Direction entryDir = RoadNetwork.Opposite(travelDirection);
+
+        // Set the new travel direction (whichever connector is not the entry)
+        foreach (var conn in nextRoad.connectors)
+        {
+            if (conn.direction != entryDir)
+            {
+                travelDirection = conn.direction;
+                break;
+            }
+        }
+
+        targetPos = nextRoad.GetConnectorPosition(travelDirection);
+        transform.LookAt(targetPos);
     }
+
+
 
 
     RoadConnector.Direction ReverseDirection(RoadConnector.Direction dir)
     {
         return dir switch
         {
-            RoadConnector.Direction.Forward => RoadConnector.Direction.Backward,
-            RoadConnector.Direction.Backward => RoadConnector.Direction.Forward,
-            RoadConnector.Direction.Left => RoadConnector.Direction.Right,
-            RoadConnector.Direction.Right => RoadConnector.Direction.Left,
+            RoadConnector.Direction.North => RoadConnector.Direction.South,
+            RoadConnector.Direction.South => RoadConnector.Direction.North,
+            RoadConnector.Direction.West => RoadConnector.Direction.East,
+            RoadConnector.Direction.East => RoadConnector.Direction.West,
             _ => dir
         };
     }
