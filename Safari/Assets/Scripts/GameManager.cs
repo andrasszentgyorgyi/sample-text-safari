@@ -5,7 +5,6 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public string PlayerName;
-    public TimeController timeController;
 
     private void Awake()
     {
