@@ -212,6 +212,7 @@ MonoBehaviour:
   next: {fileID: 0}
   previous: {fileID: 0}
   isStartingRoad: 0
+  isEndingRoad: 0
 --- !u!1 &8592064680736425030
 GameObject:
   m_ObjectHideFlags: 0

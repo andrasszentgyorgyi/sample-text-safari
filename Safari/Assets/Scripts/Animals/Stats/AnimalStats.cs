@@ -23,4 +23,5 @@ public class AnimalStats
     public bool IsThirsty => thirst >= 50f;
     public bool IsFull => hunger <= 0f;
     public bool IsHydrated => thirst <= 0f;
+    public bool IsAdult => age >= 40f;
 }

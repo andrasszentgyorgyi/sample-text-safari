@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: grass_leafsLarge
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 18b4cc6d30ae0ed44a98ce4b9b8e439a, type: 3}
+      propertyPath: m_TagString
+      value: plant
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

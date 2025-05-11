@@ -1,0 +1,94 @@
+﻿using UnityEngine;
+using System.Collections;
+
+namespace Assets.Scripts.Observation_tools
+{
+	public class ObservationTool : MonoBehaviour
+	{
+        [SerializeField] private float detectionRadious;
+        [SerializeField] private float detectionYOffset;
+
+        private SphereCollider detector;
+		private GameObject detectionSphere;
+
+        private bool active = false;
+
+
+
+		// Use this for initialization
+		void Start()
+		{
+            
+			CreateDetector();
+			
+
+        }
+
+		
+
+		// Update is called once per frame
+		void Update()
+		{
+
+		}
+
+        public void ShowRadious()
+        {
+			detectionSphere.SetActive(true);
+        }
+        public void HideRadious()
+        {
+            detectionSphere.SetActive(false);
+        }
+
+		protected virtual void CreateDetector()
+		{
+
+            detector = gameObject.AddComponent<SphereCollider>();
+            BoxCollider boxCollider = gameObject.GetComponent<BoxCollider>();
+            Vector3 detectCenter = new Vector3(boxCollider.center.x, 0+detectionYOffset, boxCollider.center.z);
+            detector.center = detectCenter;
+            detector.radius = detectionRadious;
+            detector.isTrigger = true;
+
+            detectionSphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            detectionSphere.transform.SetParent(transform);
+            detectionSphere.transform.localPosition = detector.center;
+            detectionSphere.transform.localScale = Vector3.one * detector.radius * 2f;
+
+            Renderer sphereRenderer = detectionSphere.GetComponent<Renderer>();
+
+            sphereRenderer.material.shader = Shader.Find("Universal Render Pipeline/Complex Lit");
+            sphereRenderer.material.SetFloat("_Surface", 1); 
+            sphereRenderer.material.SetOverrideTag("RenderType", "Transparent");
+            sphereRenderer.material.SetFloat("_Blend", 0);
+            sphereRenderer.material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            sphereRenderer.material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            sphereRenderer.material.SetInt("_ZWrite", 0);
+            sphereRenderer.material.DisableKeyword("_ALPHATEST_ON");
+            sphereRenderer.material.EnableKeyword("_ALPHABLEND_ON");
+            sphereRenderer.material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            sphereRenderer.material.renderQueue = 3000;
+
+            Color lightBlue = new Color(0.5f, 0.8f, 1f, 0.1f);
+            sphereRenderer.material.color = lightBlue;
+
+
+        }
+
+        public virtual void  Activate()
+        {
+            //HideRadious();
+            active = true;
+        }
+
+        protected virtual void OnTriggerEnter(Collider collider)
+        {
+            if (!active || collider.gameObject.tag != "Poacher") return;
+            
+            ObservationManager.manager.PoacherDetected(collider.gameObject);
+            
+        }
+
+    }
+}
