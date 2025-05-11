@@ -33,6 +33,7 @@ public class AnimalBehavior : MonoBehaviour
     void Awake()
     {
         stats = new AnimalStats(); // minden állat külön példányt kap
+        ChooseRandomDestination();
     }
 
     void Update()
@@ -53,8 +54,7 @@ public class AnimalBehavior : MonoBehaviour
         }
         else if (currentState == AnimalState.Idle)
         {
-            moveTo = UnityEngine.Random.insideUnitSphere * 40;
-            moveTo.y = 0f;
+            ChooseRandomDestination();
         }
 
         Collider[] colliders = Physics.OverlapSphere(transform.position, 10f);
@@ -88,7 +88,7 @@ public class AnimalBehavior : MonoBehaviour
             }
         }
 
-        colliders = Physics.OverlapSphere(transform.position, 2f);
+        colliders = Physics.OverlapSphere(transform.position, 1.5f);
 
         foreach (var coll in colliders)
         {
@@ -99,7 +99,7 @@ public class AnimalBehavior : MonoBehaviour
 
             if (type == AnimalType.Carnivore && coll.gameObject.CompareTag("herbivore") && currentState == AnimalState.SeekingFood)
             {
-                Destroy(coll.gameObject, 1 / (float)TimeController.Instance.currentSpeed);
+                Destroy(coll.gameObject, 0.5f / (float)TimeController.Instance.currentSpeed);
                 Eat();
             }
 
@@ -147,10 +147,6 @@ public class AnimalBehavior : MonoBehaviour
 
         switch (currentState)
         {
-            case AnimalState.Idle:
-                Wander();
-                break;
-
             case AnimalState.SeekingFood:
                 FindFood();
                 break;
@@ -224,8 +220,9 @@ public class AnimalBehavior : MonoBehaviour
         moveTo = closest;
     }
 
-    void Wander()
+    void ChooseRandomDestination()
     {
-
+        moveTo = UnityEngine.Random.insideUnitSphere * 40;
+        moveTo.y = 0f;
     }
 }
