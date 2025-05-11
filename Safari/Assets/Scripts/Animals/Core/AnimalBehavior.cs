@@ -12,11 +12,13 @@ public class AnimalBehavior : MonoBehaviour
     private int restHoursLeft = 0;
 
     private Vector3 moveTo = Vector3.zero;
+    private float speed = 2f;
+    public float baseSpeed = 2f;
+    public float huntSpeed = 4f;
 
-    private HashSet<Vector3> foodDiscovered = new();
-    private HashSet<Vector3> waterDiscovered = new();
-
-    private SphereCollider sphereCollider;
+    private readonly HashSet<Vector3> foodDiscovered = new();
+    private readonly HashSet<Vector3> waterDiscovered = new();
+    private Transform huntTarget = null;
 
     void OnEnable()
     {
@@ -31,18 +33,22 @@ public class AnimalBehavior : MonoBehaviour
     void Awake()
     {
         stats = new AnimalStats(); // minden állat külön példányt kap
-        sphereCollider = GetComponent<SphereCollider>();
     }
 
     void Update()
     {
+        if (currentState == AnimalState.SeekingFood && huntTarget != null)
+        {
+            moveTo = huntTarget.position;
+        }
+
         if (Vector3.Distance(transform.position, moveTo) > 0.1f)
         {
             transform.LookAt(moveTo);
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 moveTo,
-                2 * (float)GameManager.Instance.timeController.currentSpeed * Time.deltaTime
+                speed * (float)TimeController.Instance.currentSpeed * Time.deltaTime
             );
         }
         else if (currentState == AnimalState.Idle)
@@ -52,6 +58,8 @@ public class AnimalBehavior : MonoBehaviour
         }
 
         Collider[] colliders = Physics.OverlapSphere(transform.position, 10f);
+        huntTarget = null;
+        speed = baseSpeed;
 
         foreach (var coll in colliders)
         {
@@ -60,9 +68,23 @@ public class AnimalBehavior : MonoBehaviour
                 foodDiscovered.Add(coll.transform.position);
             }
 
-            if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("water"))
+            if (coll.gameObject.CompareTag("water"))
             {
                 waterDiscovered.Add(coll.transform.position);
+            }
+        }
+
+        if (type == AnimalType.Carnivore && currentState == AnimalState.SeekingFood)
+        {
+            colliders = Physics.OverlapSphere(transform.position, 25f);
+
+            foreach (var coll in colliders)
+            {
+                if (coll.gameObject.CompareTag("herbivore"))
+                {
+                    huntTarget = coll.transform;
+                    speed = huntSpeed;
+                }
             }
         }
 
@@ -75,7 +97,15 @@ public class AnimalBehavior : MonoBehaviour
                 Eat();
             }
 
-            if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("water") && currentState == AnimalState.SeekingFood)
+            if (type == AnimalType.Carnivore && coll.gameObject.CompareTag("herbivore") && currentState == AnimalState.SeekingFood)
+            {
+                Destroy(coll.gameObject, 1 / (float)TimeController.Instance.currentSpeed);
+                Eat();
+            }
+
+
+
+            if (coll.gameObject.CompareTag("water") && currentState == AnimalState.SeekingWater)
             {
                 Drink();
             }

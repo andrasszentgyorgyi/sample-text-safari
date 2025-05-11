@@ -6,6 +6,7 @@ TagManager:
   tags:
   - plant
   - water
+  - herbivore
   layers:
   - Default
   - TransparentFX
