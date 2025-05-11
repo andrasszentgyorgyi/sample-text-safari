@@ -93,7 +93,9 @@ public class BuildingSystem : MonoBehaviour
 
     public void initWithObject(GameObject prefab)
     {
+        Debug.Log("initWithObject called");
         if (objectToPlace) return;
+
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
@@ -110,6 +112,12 @@ public class BuildingSystem : MonoBehaviour
             {
                 connector.AutoConnect();
             }
+
+            foreach (var jeep in FindObjectsOfType<JeepMover>())
+            {
+                jeep.isPaused = true;
+                Debug.Log($"Paused jeep: {jeep.gameObject.name}");
+            }
         }
     }
 
@@ -120,6 +128,7 @@ public class BuildingSystem : MonoBehaviour
             gridlayout.WorldToCell(objectToPlace.getStartPos()),
             placeableObject.Size
             );
+        Debug.Log($"Placement BoundsInt: pos={area.position}, size={area.size}");
         // area.position = gridlayout.WorldToCell(objectToPlace.getStartPos());
         // area.size = new Vector3Int(area.size.x + 2, area.size.y + 2, area.size.z);
 
@@ -154,6 +163,12 @@ public class BuildingSystem : MonoBehaviour
 
             }
         }
+
+        foreach (var jeep in FindObjectsOfType<JeepMover>())
+            {
+                jeep.isPaused = false;
+                Debug.Log($"Resumed jeep: {jeep.gameObject.name}");
+            }
 
         return true;
     }

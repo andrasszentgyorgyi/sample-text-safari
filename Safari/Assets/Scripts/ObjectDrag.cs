@@ -3,7 +3,7 @@ using UnityEngine;
 public class ObjectDrag : MonoBehaviour
 {
     private Vector3 offset;
-    private float currentRotation = 0f;
+    //private float currentRotation = 0f;
 
     private void OnMouseDown()
     {
@@ -21,7 +21,7 @@ public class ObjectDrag : MonoBehaviour
 
     private void HandleRotation()
     {
-        if (Input.GetKeyDown(KeyCode.R))
+/*         if (Input.GetKeyDown(KeyCode.R))
         {
             currentRotation += 90f;
             transform.rotation = Quaternion.Euler(0, currentRotation, 0);
@@ -31,6 +31,6 @@ public class ObjectDrag : MonoBehaviour
             {
                 placeable.RecalculateSize();
             }
-        }
+        } */
     }
 }

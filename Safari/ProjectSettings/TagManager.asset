@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Poacher
+  - plant
+  - water
+  - herbivore
   layers:
   - Default
   - TransparentFX

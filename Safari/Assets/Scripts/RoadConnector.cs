@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RoadConnector : MonoBehaviour
 {
-    public enum Direction { Forward, Backward, Left, Right }
+    public enum Direction { North, South, West, East }
 
     [System.Serializable]
     public struct Connector
@@ -16,6 +16,9 @@ public class RoadConnector : MonoBehaviour
     public RoadConnector previous;
 
     public bool isStartingRoad = false;
+
+    public bool isEndingRoad = false;
+    
 
     private void OnEnable()
     {
@@ -31,15 +34,15 @@ public class RoadConnector : MonoBehaviour
     {
         switch (dir)
         {
-            case Direction.Forward: return transform.forward;
-            case Direction.Backward: return -transform.forward;
-            case Direction.Left: return -transform.right;
-            case Direction.Right: return transform.right;
+            case Direction.North: return transform.forward;
+            case Direction.South: return -transform.forward;
+            case Direction.West: return -transform.right;
+            case Direction.East: return transform.right;
             default: return Vector3.zero;
         }
     }
 
-    public Vector3 GetConnectorWorldPosition(Direction dir)
+    public Vector3 GetConnectorPosition(Direction dir)
     {
         foreach (var c in connectors)
             if (c.direction == dir)
@@ -70,14 +73,14 @@ public class RoadConnector : MonoBehaviour
                     if (closeEnough && facingEachOther)
                     {
                         // Link both ways
-                        if (myConn.direction == RoadConnector.Direction.Forward)
+                        if (myConn.direction == RoadConnector.Direction.North)
                             this.next = otherRoad;
-                        else if (myConn.direction == RoadConnector.Direction.Backward)
+                        else if (myConn.direction == RoadConnector.Direction.South)
                             this.previous = otherRoad;
 
-                        if (theirConn.direction == RoadConnector.Direction.Forward)
+                        if (theirConn.direction == RoadConnector.Direction.North)
                             otherRoad.next = this;
-                        else if (theirConn.direction == RoadConnector.Direction.Backward)
+                        else if (theirConn.direction == RoadConnector.Direction.South)
                             otherRoad.previous = this;
                     }
                 }

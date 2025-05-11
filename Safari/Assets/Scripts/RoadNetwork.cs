@@ -10,23 +10,42 @@ public static class RoadNetwork
 
     public static RoadConnector FindNextRoad(RoadConnector from, RoadConnector.Direction exitDir)
     {
-        Vector3 exitPos = from.GetConnectorWorldPosition(exitDir);
-        Vector3 expectedDir = from.GetWorldDirection(exitDir);
+        Vector3 exitPos = from.GetConnectorPosition(exitDir);
 
+        // We search for a neighboring road whose connector:
+        // - Is positioned at the same point (within tolerance)
+        // - Has a connector labeled with the OPPOSITE  direction
         foreach (var road in AllRoads)
         {
             if (road == from) continue;
 
             foreach (var conn in road.connectors)
             {
-                if (Vector3.Distance(road.GetConnectorWorldPosition(conn.direction), exitPos) < 0.5f &&
-                    Vector3.Dot(road.GetWorldDirection(conn.direction), -expectedDir) > 0.9f)
+                Vector3 theirPos = road.GetConnectorPosition(conn.direction);
+                float distance = Vector3.Distance(exitPos, theirPos);
+
+                if (distance < 0.5f && conn.direction == Opposite(exitDir))
                 {
+                    //Debug.Log($"Connected {from.name} (exit {exitDir}) to {road.name} (entry {conn.direction})");
                     return road;
                 }
             }
         }
 
+        //Debug.Log($"No road found from {from.name} exiting {exitDir}");
         return null;
     }
+
+    public static RoadConnector.Direction Opposite(RoadConnector.Direction dir)
+    {
+        return dir switch
+        {
+            RoadConnector.Direction.North => RoadConnector.Direction.South,
+            RoadConnector.Direction.South => RoadConnector.Direction.North,
+            RoadConnector.Direction.East  => RoadConnector.Direction.West,
+            RoadConnector.Direction.West  => RoadConnector.Direction.East,
+            _ => dir
+        };
+    }
+
 }
