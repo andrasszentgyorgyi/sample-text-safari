@@ -48,6 +48,14 @@ public class VisitorSpawner : MonoBehaviour
         GameObject visitor = Instantiate(prefab, spawnPos, Quaternion.identity);
         //visitor.name = "Visitor_" + Time.time;  // Unique name for tracking
         visitorQueue.Enqueue(visitor);
+        VisitorCounter.instance?.AddVisitor();
+        Debug.Log($"Visitor spawned. Queue count: {visitorQueue.Count}");
+
+        if (visitorQueue.Count >= 4 && JeepManager.Instance != null)
+        {
+            Debug.Log("Enough visitors available. Activating a waiting jeep.");
+            JeepManager.Instance.ActivateWaitingJeep();
+        }
         //Debug.Log("Visitor spawned: " + visitor.name);
     }
 

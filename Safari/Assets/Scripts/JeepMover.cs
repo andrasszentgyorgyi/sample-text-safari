@@ -9,12 +9,16 @@ public class JeepMover : MonoBehaviour
     //public List<GameObject> passengers = new List<GameObject>();
     public int passengerCount = 0;
     public VisitorSpawner visitorSpawner;
+    public JeepManager jeepManager;
+
 
 
     public RoadConnector.Direction travelDirection;
     public float speed = 3f;
 
     private bool _isPaused;
+
+    public bool isParked = false;
 
     public bool isPaused
     {
@@ -43,12 +47,14 @@ public class JeepMover : MonoBehaviour
 
     void Start()
     {
-        SetNextRoad();
+        if (!isParked){
+            SetNextRoad();
+        }
     }
 
     void Update()
     {
-        if (isPaused) return;
+        if (isPaused || isParked) return;
 
         if (nextRoad == null) return;
 
@@ -62,13 +68,17 @@ public class JeepMover : MonoBehaviour
             {
                 for (int i = 0; i < passengerCount; i++)
                 {
-                    Vector3 spawnPos = transform.position + new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f));
+                    Vector3 spawnPos = transform.position + new Vector3(Random.Range(-1f, 1f), 0, Random.Range(0.5f, 1.5f));
                     GameObject visitor = Instantiate(
                         visitorSpawner.visitorPrefabs[Random.Range(0, visitorSpawner.visitorPrefabs.Length)],
                         spawnPos,
                         Quaternion.identity
                     );
-                    Debug.Log("A visitor has completed the safari");
+
+                    Destroy(visitor, 2f);
+                    VisitorCounter.instance?.RemoveVisitor();
+
+                    //Debug.Log("A visitor has completed the safari");
                 }
 
                 passengerCount = 0;
@@ -128,5 +138,19 @@ public class JeepMover : MonoBehaviour
             RoadConnector.Direction.East => RoadConnector.Direction.West,
             _ => dir
         };
+    }
+
+    public void Park()
+    {
+        isParked = true;
+        //GetComponent<Rigidbody>().isKinematic = true;
+        Debug.Log("Jeep parked.");
+    }
+
+    public void Resume()
+    {
+        isParked = false;
+        //GetComponent<Rigidbody>().isKinematic = false;
+        SetNextRoad();
     }
 }
