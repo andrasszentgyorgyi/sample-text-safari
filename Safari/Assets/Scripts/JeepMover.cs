@@ -1,8 +1,16 @@
 using UnityEngine;
+using System.Collections.Generic;
+
 
 public class JeepMover : MonoBehaviour
 {
     public RoadConnector currentRoad;
+
+    //public List<GameObject> passengers = new List<GameObject>();
+    public int passengerCount = 0;
+    public VisitorSpawner visitorSpawner;
+
+
     public RoadConnector.Direction travelDirection;
     public float speed = 3f;
 
@@ -49,6 +57,23 @@ public class JeepMover : MonoBehaviour
         if (Vector3.Distance(transform.position, targetPos) < 0.05f)
         {
             currentRoad = nextRoad;
+
+            if (currentRoad.isEndingRoad && passengerCount > 0)
+            {
+                for (int i = 0; i < passengerCount; i++)
+                {
+                    Vector3 spawnPos = transform.position + new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f));
+                    GameObject visitor = Instantiate(
+                        visitorSpawner.visitorPrefabs[Random.Range(0, visitorSpawner.visitorPrefabs.Length)],
+                        spawnPos,
+                        Quaternion.identity
+                    );
+                    Debug.Log("A visitor has completed the safari");
+                }
+
+                passengerCount = 0;
+            }
+
             SetNextRoad();
         }
     }
