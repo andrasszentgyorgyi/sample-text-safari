@@ -48,8 +48,12 @@ public class PlaceableObject : MonoBehaviour
         Destroy(drag);
         Placed = true;
 
+        OnPlace();
+
         //put here stuff to happen on place
     }
+
+    protected virtual void OnPlace() { return; }
 
     public void RecalculateSize()
     {
