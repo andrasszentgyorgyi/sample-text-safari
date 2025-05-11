@@ -78,6 +78,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
       insertIndex: -1
       addedObject: {fileID: -2465044268836404240}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6885941600632018418}
   m_SourcePrefab: {fileID: 100100000, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
 --- !u!1 &1508814622808983040 stripped
 GameObject:
@@ -119,3 +122,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectionRadious: 1
   detectionYOffset: -2
+--- !u!114 &6885941600632018418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508814622808983040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5f11786175d8a6439cb32572c55220f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetPosition: {x: 0, y: 0, z: 0}
+  speed: 5
+  stoppingDistance: 0.1
+  isMoving: 0

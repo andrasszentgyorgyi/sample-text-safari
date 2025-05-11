@@ -86,7 +86,7 @@ namespace Assets.Scripts.Observation_tools
 					fot.Activate();
 					
 				}
-				FlyingDirector fd = placed.GetComponent<FlyingDirector>();
+				FlightDirector fd = placed.GetComponent<FlightDirector>();
 				if(fd != null)
 				{
 					fd.SetFlightPlan(currentPlan);
@@ -130,7 +130,7 @@ namespace Assets.Scripts.Observation_tools
 				GameObject lastMarker = markers.Last.Value;
 				MarkerDrag markerDrag = lastMarker.GetComponent<MarkerDrag>();
 				Destroy(markerDrag);
-				currentPlan.AddPoint(marker.transform.position);
+				currentPlan.AddPoint(lastMarker.transform.position);
 				numPlacedPoints++;
 				if (numPlacedPoints < maxPoints) {
                     markers.AddLast(Instantiate(marker));
