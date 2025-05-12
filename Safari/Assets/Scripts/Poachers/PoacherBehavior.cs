@@ -63,6 +63,7 @@ public class PoacherBehavior : MonoBehaviour
             {
                 capturedAnimal = target;
                 capturedAnimal.transform.SetParent(this.transform);
+                capturedAnimal.GetComponent<AnimalBehavior>().enabled = false;
                 capturedAnimal.transform.localPosition = new Vector3(0, 0, 1f);
                 Debug.Log("Poacher captured an animal.");
             }

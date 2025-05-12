@@ -445,7 +445,7 @@ GameObject:
   - component: {fileID: 3937417331120430641}
   m_Layer: 0
   m_Name: Jeep
-  m_TagString: Jeep
+  m_TagString: Drone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
