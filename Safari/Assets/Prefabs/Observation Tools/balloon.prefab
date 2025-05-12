@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
       propertyPath: m_LocalScale.x
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
       propertyPath: m_LocalScale.y
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
       propertyPath: m_LocalScale.z
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5fe6e67a8d5091543a800943b6840571, type: 3}
       propertyPath: m_LocalPosition.x
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   detectionRadious: 1
-  detectionYOffset: -2
+  detectionYOffset: -5
 --- !u!114 &6885941600632018418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,6 +135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetPosition: {x: 0, y: 0, z: 0}
-  speed: 5
+  speed: 0.5
   stoppingDistance: 0.1
   isMoving: 0

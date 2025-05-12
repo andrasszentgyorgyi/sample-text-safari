@@ -8,6 +8,7 @@ TagManager:
   - plant
   - water
   - herbivore
+  - Drone
   layers:
   - Default
   - TransparentFX

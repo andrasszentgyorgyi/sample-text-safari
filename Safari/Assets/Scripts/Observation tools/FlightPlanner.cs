@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.EventSystems;
 
 namespace Assets.Scripts.Observation_tools
 {
@@ -37,6 +38,7 @@ namespace Assets.Scripts.Observation_tools
 			numPlacedPoints = 0;
 			UpdatePointDisplay();
 			currentPlan = new FlightPlan();
+			currentPlan.SetRepeating(true);
 			markers = new LinkedList<GameObject>();
 			markers.AddLast(Instantiate(marker));
 			flightPlannerUI.SetActive(true);
@@ -77,6 +79,7 @@ namespace Assets.Scripts.Observation_tools
 
 		public void Confirm()
 		{
+			
 			if (active && toPlace != null && numPlacedPoints >= 2)
 			{
 				GameObject placed = Instantiate(toPlace, markers.First.Value.transform.position, Quaternion.identity);
@@ -89,6 +92,7 @@ namespace Assets.Scripts.Observation_tools
 				FlightDirector fd = placed.GetComponent<FlightDirector>();
 				if(fd != null)
 				{
+					
 					fd.SetFlightPlan(currentPlan);
 				}
 				
@@ -125,7 +129,7 @@ namespace Assets.Scripts.Observation_tools
 					Deactivate();
 				}
 			}
-			if (Input.GetMouseButtonDown(0) && numPlacedPoints<=maxPoints)
+			if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0) && numPlacedPoints<=maxPoints)
 			{
 				GameObject lastMarker = markers.Last.Value;
 				MarkerDrag markerDrag = lastMarker.GetComponent<MarkerDrag>();
