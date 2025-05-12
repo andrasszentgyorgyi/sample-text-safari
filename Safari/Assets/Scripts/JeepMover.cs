@@ -64,6 +64,30 @@ public class JeepMover : MonoBehaviour
         {
             currentRoad = nextRoad;
 
+            // Check if we returned to the starting road and need to reload or park
+            if (currentRoad.isStartingRoad && passengerCount == 0)
+            {
+                if (visitorSpawner.visitorQueue.Count >= 4)
+                {
+                    // Load new visitors and start next safari
+                    List<GameObject> visitors = visitorSpawner.GetVisitors(4);
+                    passengerCount = visitors.Count;
+                    Debug.Log($"{gameObject.name} loaded {passengerCount} new visitors.");
+                }
+                else
+                {
+                    // Not enough visitors → go park
+                    Debug.Log($"{gameObject.name} returning to parking.");
+                    isParked = true;
+                    Vector3 offset = new Vector3(Random.Range(-1.3f, 1.3f), 0f, Random.Range(-1.3f, 1.3f));
+                    transform.position = jeepManager.parkingPoint.position + offset;
+
+                    jeepManager.RegisterParkedJeep(this);
+                    return;
+                }
+            }
+
+
             if (currentRoad.isEndingRoad && passengerCount > 0)
             {
                 for (int i = 0; i < passengerCount; i++)

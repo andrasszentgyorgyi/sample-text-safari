@@ -46,7 +46,9 @@ public class JeepManager : MonoBehaviour
         else
         {
             // Not enough visitors → spawn at parking and wait
-            GameObject jeep = Instantiate(jeepPrefab, parkingPoint.position, Quaternion.identity);
+            Vector3 offset = new Vector3(Random.Range(-1.3f, 1.3f), 0f, Random.Range(-1.3f, 1.3f));
+            Vector3 spawnPos = parkingPoint.position + offset;
+            GameObject jeep = Instantiate(jeepPrefab, spawnPos, Quaternion.identity);
             mover = jeep.GetComponent<JeepMover>();
             mover.visitorSpawner = visitorSpawner;
             mover.jeepManager = this;
@@ -79,6 +81,16 @@ public class JeepManager : MonoBehaviour
         jeep.passengerCount = visitors.Count;
         jeep.Resume();
     }
+
+    public void RegisterParkedJeep(JeepMover jeep)
+    {
+        if (!parkedJeeps.Contains(jeep))
+        {
+            parkedJeeps.Add(jeep);
+            Debug.Log($"Jeep {jeep.name} registered as parked.");
+        }
+    }
+
 
 
 }
