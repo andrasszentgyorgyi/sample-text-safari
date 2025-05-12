@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.9
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.9
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.9
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_LocalPosition.x
@@ -59,6 +59,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9f73191b337d9b948974a6b776b7a376, type: 3}
       propertyPath: m_Name
@@ -129,4 +133,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   detectionRadious: 10
-  observationManager: {fileID: 8506336282968724441, guid: ee51340e051e36f4b944851f3cc4ea7a, type: 3}
+  detectionYOffset: 0

@@ -10,7 +10,7 @@ namespace Assets.Scripts.Observation_tools
         public Vector3 targetPosition;
 
         // Movement speed in units per second
-        public float speed = 5f;
+        [SerializeField]public float speed = 5f;
 
         // How close we need to get to target before stopping
         public float stoppingDistance = 0.1f;
@@ -26,7 +26,7 @@ namespace Assets.Scripts.Observation_tools
 
         void Update()
         {
-            if (isMoving)
+            if (isMoving && !TimeController.Instance.isPaused)
             {
                 // Calculate distance to target
                 float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
@@ -36,12 +36,8 @@ namespace Assets.Scripts.Observation_tools
                 {
                     // We've arrived - stop moving
                     isMoving = false;
-
-                    // Trigger the arrival event if anything is listening
-                    if (OnTargetReached != null)
-                    {
-                        OnTargetReached();
-                    }
+                    OnTargetReached?.Invoke();
+                    
 
                     return;
                 }
@@ -50,17 +46,22 @@ namespace Assets.Scripts.Observation_tools
                 Vector3 direction = (targetPosition - transform.position).normalized;
 
                 // Move towards the target
-                transform.position += direction * speed * Time.deltaTime;
+                transform.position += direction * speed * Time.deltaTime * (int)TimeController.Instance.currentSpeed;
 
                 // Optional: rotate to face movement direction
                 if (direction != Vector3.zero)
                 {
-                    transform.rotation = Quaternion.LookRotation(direction);
+                    Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z);
+                    transform.rotation = Quaternion.LookRotation(horizontalDirection);
                 }
             }
-            else if(flightPlan != null) 
+            else if(flightPlan != null && !TimeController.Instance.isPaused) 
             {
-                MoveTo(flightPlan.GetNext());
+                if (flightPlan.HasNext())
+                {
+                    MoveTo(flightPlan.GetNext());
+                }
+                
             }
         }
 
@@ -80,6 +81,9 @@ namespace Assets.Scripts.Observation_tools
         public void SetFlightPlan(FlightPlan flightPlan)
         {
             this.flightPlan = flightPlan;
+        }
+        public FlightPlan GetFlightPlan() {
+            return flightPlan; 
         }
     }
 }
