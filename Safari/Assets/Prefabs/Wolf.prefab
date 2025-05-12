@@ -77,6 +77,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3144007056492544550}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8145076429283345280}
   m_SourcePrefab: {fileID: 100100000, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
 --- !u!1 &7075571699168342000 stripped
 GameObject:
@@ -116,6 +119,8 @@ MonoBehaviour:
     hungerRate: 5
     thirstRate: 4
   currentState: 0
+  baseSpeed: 2
+  huntSpeed: 4
 --- !u!65 &3144007056492544550
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -137,3 +142,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.3040986, y: 2.587586, z: 3.6183577}
   m_Center: {x: 0, y: 1.4, z: -0.04745841}
+--- !u!114 &-8145076429283345280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075571699168342000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bff38966a7fc0347b757ebb34a75c3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  price: 25

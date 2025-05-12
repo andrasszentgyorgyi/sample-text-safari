@@ -26,30 +26,35 @@ public class BuildingSystem : MonoBehaviour
 
     private void Update()
     {
-        /*
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            initWithObject(prefab);
-        }
-        */
-
         if (!objectToPlace)
         {
             return;
         }
-        
 
         if (Input.GetMouseButtonDown(0))
         {
+            var buyable = objectToPlace.GetComponent<BuyableObject>();
+            int cost = buyable != null ? buyable.price : 0;
 
-            if (TrytoPlace(objectToPlace))
+            if (MoneyManager.Instance.SpendMoney(cost))
             {
-                objectToPlace.place();
+                if (TrytoPlace(objectToPlace))
+                {
+                    objectToPlace.place();
+                }
+                else
+                {
+                    // Ha nem sikerül lehelyezni, visszaadjuk a pénzt
+                    MoneyManager.Instance.AddMoney(cost);
+                    Destroy(objectToPlace.gameObject);
+                }
             }
             else
             {
+                Debug.Log("Nincs elég pénzed a vásárláshoz.");
                 Destroy(objectToPlace.gameObject);
             }
+
             objectToPlace = null;
         }
         else if (Input.GetKeyDown(KeyCode.Escape))
@@ -57,8 +62,8 @@ public class BuildingSystem : MonoBehaviour
             Destroy(objectToPlace.gameObject);
             objectToPlace = null;
         }
-
     }
+
 
     public static Vector3 getMouseWorldPosition()
     {
@@ -165,14 +170,14 @@ public class BuildingSystem : MonoBehaviour
         }
 
         foreach (var jeep in FindObjectsOfType<JeepMover>())
-            {
-                jeep.isPaused = false;
-                Debug.Log($"Resumed jeep: {jeep.gameObject.name}");
-            }
+        {
+            jeep.isPaused = false;
+            Debug.Log($"Resumed jeep: {jeep.gameObject.name}");
+        }
 
         return true;
     }
 
-    
+
 
 }

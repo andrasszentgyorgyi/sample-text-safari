@@ -19,6 +19,15 @@ public class JeepManager : MonoBehaviour
 
     public void SpawnJeep()
     {
+        BuyableObject buyable = jeepPrefab.GetComponent<BuyableObject>();
+        int cost = buyable != null ? buyable.price : 0;
+
+        if (!MoneyManager.Instance.SpendMoney(cost))
+        {
+            Debug.Log("Nincs elég pénzed a dzsipre!");
+            return;
+        }
+
         JeepMover mover;
 
         if (visitorSpawner.visitorQueue.Count >= 4)
@@ -60,7 +69,8 @@ public class JeepManager : MonoBehaviour
 
     public void ActivateWaitingJeep()
     {
-        if (parkedJeeps.Count == 0) {
+        if (parkedJeeps.Count == 0)
+        {
             Debug.Log("No parked jeeps available.");
             return;
         }
@@ -80,6 +90,9 @@ public class JeepManager : MonoBehaviour
         Debug.Log("Passenger count: " + visitors.Count);
         jeep.passengerCount = visitors.Count;
         jeep.Resume();
+
+        MoneyManager.Instance.AddMoney(100);
+        Debug.Log("+100 pénz a dzsipp indulásáért!");
     }
 
     public void RegisterParkedJeep(JeepMover jeep)
