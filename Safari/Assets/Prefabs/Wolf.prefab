@@ -80,6 +80,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
       insertIndex: -1
       addedObject: {fileID: -8145076429283345280}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 206252649775859028}
   m_SourcePrefab: {fileID: 100100000, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
 --- !u!1 &7075571699168342000 stripped
 GameObject:
@@ -155,3 +158,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   price: 25
+--- !u!114 &206252649775859028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075571699168342000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1216ca2cefd62b6459c62aec340ba1ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sellMultiplier: 1
