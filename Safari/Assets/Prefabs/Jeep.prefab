@@ -512,8 +512,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentRoad: {fileID: 0}
+  passengerCount: 0
+  visitorSpawner: {fileID: 0}
+  jeepManager: {fileID: 0}
   travelDirection: 0
   speed: 3
+  isParked: 0
 --- !u!1 &7972409341105260171
 GameObject:
   m_ObjectHideFlags: 0

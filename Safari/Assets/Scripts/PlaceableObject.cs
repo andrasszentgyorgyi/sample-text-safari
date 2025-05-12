@@ -27,9 +27,9 @@ public class PlaceableObject : MonoBehaviour
             Vector3 worldPos = transform.TransformPoint(Vertices[i]);
             vertices[i] = BuildingSystem.buildsys.gridlayout.WorldToCell(worldPos);
         }
-        Debug.Log($"Vertices: {vertices[0]}, {vertices[1]}, {vertices[2]}, {vertices[3]}");
-        Debug.Log($"X: {Mathf.Abs((vertices[0] - vertices[1]).x)});");
-        Debug.Log($"Y: {Mathf.Abs((vertices[0] - vertices[3]).y)});");
+        //Debug.Log($"Vertices: {vertices[0]}, {vertices[1]}, {vertices[2]}, {vertices[3]}");
+        //Debug.Log($"X: {Mathf.Abs((vertices[0] - vertices[1]).x)});");
+        //Debug.Log($"Y: {Mathf.Abs((vertices[0] - vertices[3]).y)});");
         Size = new Vector3Int(Mathf.Abs((vertices[0] - vertices[1]).x), Mathf.Abs((vertices[0] - vertices[3]).y), 1);
     }
 
@@ -42,7 +42,7 @@ public class PlaceableObject : MonoBehaviour
     {
         getColliderVertexPosLocal();
         calcSizeInCells();
-        Debug.Log($"Computed Starting Size: {Size}");
+        //Debug.Log($"Computed Starting Size: {Size}");
     }
 
     public virtual void place()
@@ -62,7 +62,7 @@ public class PlaceableObject : MonoBehaviour
     {
         getColliderVertexPosLocal();
         calcSizeInCells();
-        Debug.Log($"Computed Size: {Size}");
+        //Debug.Log($"Computed Size: {Size}");
     }
 
 }

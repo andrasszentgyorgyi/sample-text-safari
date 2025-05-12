@@ -1,12 +1,24 @@
 using UnityEngine;
+using System.Collections.Generic;
+
 
 public class JeepMover : MonoBehaviour
 {
     public RoadConnector currentRoad;
+
+    //public List<GameObject> passengers = new List<GameObject>();
+    public int passengerCount = 0;
+    public VisitorSpawner visitorSpawner;
+    public JeepManager jeepManager;
+
+
+
     public RoadConnector.Direction travelDirection;
     public float speed = 3f;
 
     private bool _isPaused;
+
+    public bool isParked = false;
 
     public bool isPaused
     {
@@ -35,12 +47,14 @@ public class JeepMover : MonoBehaviour
 
     void Start()
     {
-        SetNextRoad();
+        if (!isParked){
+            SetNextRoad();
+        }
     }
 
     void Update()
     {
-        if (isPaused) return;
+        if (isPaused || isParked) return;
 
         if (nextRoad == null) return;
 
@@ -49,6 +63,51 @@ public class JeepMover : MonoBehaviour
         if (Vector3.Distance(transform.position, targetPos) < 0.05f)
         {
             currentRoad = nextRoad;
+
+            // Check if we returned to the starting road and need to reload or park
+            if (currentRoad.isStartingRoad && passengerCount == 0)
+            {
+                if (visitorSpawner.visitorQueue.Count >= 4)
+                {
+                    // Load new visitors and start next safari
+                    List<GameObject> visitors = visitorSpawner.GetVisitors(4);
+                    passengerCount = visitors.Count;
+                    Debug.Log($"{gameObject.name} loaded {passengerCount} new visitors.");
+                }
+                else
+                {
+                    // Not enough visitors → go park
+                    Debug.Log($"{gameObject.name} returning to parking.");
+                    isParked = true;
+                    Vector3 offset = new Vector3(Random.Range(-1.3f, 1.3f), 0f, Random.Range(-1.3f, 1.3f));
+                    transform.position = jeepManager.parkingPoint.position + offset;
+
+                    jeepManager.RegisterParkedJeep(this);
+                    return;
+                }
+            }
+
+
+            if (currentRoad.isEndingRoad && passengerCount > 0)
+            {
+                for (int i = 0; i < passengerCount; i++)
+                {
+                    Vector3 spawnPos = transform.position + new Vector3(Random.Range(-1f, 1f), 0, Random.Range(0.5f, 1.5f));
+                    GameObject visitor = Instantiate(
+                        visitorSpawner.visitorPrefabs[Random.Range(0, visitorSpawner.visitorPrefabs.Length)],
+                        spawnPos,
+                        Quaternion.identity
+                    );
+
+                    Destroy(visitor, 2f);
+                    VisitorCounter.instance?.RemoveVisitor();
+
+                    //Debug.Log("A visitor has completed the safari");
+                }
+
+                passengerCount = 0;
+            }
+
             SetNextRoad();
         }
     }
@@ -103,5 +162,19 @@ public class JeepMover : MonoBehaviour
             RoadConnector.Direction.East => RoadConnector.Direction.West,
             _ => dir
         };
+    }
+
+    public void Park()
+    {
+        isParked = true;
+        //GetComponent<Rigidbody>().isKinematic = true;
+        Debug.Log("Jeep parked.");
+    }
+
+    public void Resume()
+    {
+        isParked = false;
+        //GetComponent<Rigidbody>().isKinematic = false;
+        SetNextRoad();
     }
 }
