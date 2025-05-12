@@ -64,6 +64,11 @@ public class BuildingSystem : MonoBehaviour
         }
     }
 
+    public Tilemap GetTilemap()
+    {
+        return tilemap;
+    }
+
 
     public static Vector3 getMouseWorldPosition()
     {

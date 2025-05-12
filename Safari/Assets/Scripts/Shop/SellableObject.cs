@@ -7,13 +7,29 @@ public class SellableObject : MonoBehaviour
 
     public void Sell()
     {
+        // Pénz visszatérítés
         BuyableObject buyable = GetComponent<BuyableObject>();
-        if (buyable != null)
+        int refund = buyable != null ? Mathf.RoundToInt(buyable.price * sellMultiplier) : 0;
+        MoneyManager.Instance.AddMoney(refund);
+        Debug.Log($"Eladtál egy objektumot: +{refund} pénz");
+        var tilemap = BuildingSystem.buildsys.GetTilemap();
+
+        // 🧹 Felszabadítjuk a tilemap mezőket
+        if (BuildingSystem.buildsys != null)
         {
-            int refund = Mathf.RoundToInt(buyable.price * sellMultiplier);
-            MoneyManager.Instance.AddMoney(refund);
-            Debug.Log($"Eladtál egy objektumot: +{refund} pénz");
+            Vector3Int start = BuildingSystem.buildsys.gridlayout.WorldToCell(GetComponent<PlaceableObject>().getStartPos());
+            PlaceableObject placeable = GetComponent<PlaceableObject>();
+            if (placeable != null)
+            {
+                BoundsInt area = new BoundsInt(start, placeable.Size);
+                foreach (Vector3Int pos in area.allPositionsWithin)
+                {
+                    tilemap.SetTile(pos, null);
+                }
+            }
         }
+
+        // Objektum törlése
         Destroy(gameObject);
     }
 

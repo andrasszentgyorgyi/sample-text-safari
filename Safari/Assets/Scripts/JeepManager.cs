@@ -90,9 +90,6 @@ public class JeepManager : MonoBehaviour
         Debug.Log("Passenger count: " + visitors.Count);
         jeep.passengerCount = visitors.Count;
         jeep.Resume();
-
-        MoneyManager.Instance.AddMoney(100);
-        Debug.Log("+100 pénz a dzsipp indulásáért!");
     }
 
     public void RegisterParkedJeep(JeepMover jeep)
