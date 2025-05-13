@@ -8,6 +8,9 @@ TagManager:
   - plant
   - water
   - herbivore
+  - Drone
+  - Jeep
+  - Carnivore
   layers:
   - Default
   - TransparentFX

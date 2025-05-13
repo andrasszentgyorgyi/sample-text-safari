@@ -8,11 +8,16 @@ namespace Assets.Scripts.Observation_tools
 	public class FlightPlan
 	{
 		private LinkedList<Vector3> waypoints = new LinkedList<Vector3>();
-		private LinkedListNode<Vector3> current;
+		private LinkedListNode<Vector3> current = null;
+		private bool repeating = false;
 
 		public void AddPoint(Vector3 point)
 		{
 			waypoints.AddLast(point);
+			if(current == null)
+			{
+				current = waypoints.First;
+			}
 		}
 
 		public void RemoveLast()
@@ -20,14 +25,31 @@ namespace Assets.Scripts.Observation_tools
 			waypoints.RemoveLast();
 		}
 
-		public Vector3 GetNext() { 
-			if(current == null || current.Next == null)
+		public bool HasNext()
+		{
+			return current != null;
+		}
+
+		public Vector3 GetNext() {
+			var prev = current;
+
+			if(prev == null || prev.Next == null)
 			{
-				current = waypoints.First;
-				return current.Value;
+				if (repeating)
+				{
+					current = waypoints.First;
+				}
+				else current = null;
 			}
-			current = current.Next;
-			return current.Previous.Value;
+			else
+			{
+				current = prev.Next;
+			}
+			return prev.Value;
+		}
+
+		public void SetRepeating(bool repeating) {
+			this.repeating = repeating;
 		}
 
 		

@@ -14,23 +14,12 @@ namespace Assets.Scripts.Observation_tools
         private bool active = false;
 
 
-
-		// Use this for initialization
-		void Start()
-		{
-            
-			CreateDetector();
-			
-
+        private void Awake()
+        {
+            CreateDetector();
         }
+        
 
-		
-
-		// Update is called once per frame
-		void Update()
-		{
-
-		}
 
         public void ShowRadious()
         {
@@ -76,10 +65,16 @@ namespace Assets.Scripts.Observation_tools
 
         }
 
-        public virtual void  Activate()
+        public void  Activate()
         {
-            //HideRadious();
+            this.HideRadious();
             active = true;
+        }
+
+        public void SetActive(bool active)
+        {
+            this.active = active;
+            GetComponent<SphereCollider>().enabled = active;
         }
 
         protected virtual void OnTriggerEnter(Collider collider)
