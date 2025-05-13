@@ -10,48 +10,108 @@ public class PoacherBehavior : MonoBehaviour
     [Header("Detection & Behavior")]
     public float animalDetectionRadius = 10f;
     public float killRange = 2f;
-    public float moveSpeed = 3f;
+    public float moveSpeed = 1.5f;
 
-    [Header("Capture Settings")]
-    public Transform captureZone; // Assign in Inspector
+    private Vector3 roamTarget;
+    private float nextRoamTime = 0f;
+    public float roamCooldown = 5f; // how often to pick a new roam point
+
+    [Header("Cooldown")]
+    public float interactionCooldown = 5f;
+    private float nextInteractionTime = 0f;
+
+
+
+    //[Header("Capture Settings")]
+    //public Transform captureZone; // Assign in Inspector
+
     private GameObject capturedAnimal;
+    private Vector3 escapeTarget;
+
 
     [Header("Debug")]
     public bool isVisibleToPlayer = false;
 
     void Update()
     {
+
+
         if (currentMode == PoacherMode.Hunt)
         {
-            HuntNearestAnimal();
+            if (HasValidAnimalTarget())
+            {
+                HuntNearestAnimal();
+            }
+            else
+            {
+                Roam();
+            }
         }
         else if (currentMode == PoacherMode.Capture)
         {
-            CaptureNearestAnimal();
+            if (capturedAnimal != null || HasValidAnimalTarget())
+            {
+                CaptureNearestAnimal();
+            }
+            else
+            {
+                Roam();
+            }
         }
 
-        UpdateVisibility(); // Stealth logic
+        UpdateVisibility();
+    }
+
+
+    private void Roam()
+    {
+        if (Time.time >= nextRoamTime)
+        {
+            float roamX = Random.Range(-29f, 29f);
+            float roamZ = Random.Range(-29f, 29f);
+            roamTarget = new Vector3(roamX, 0f, roamZ);
+            nextRoamTime = Time.time + roamCooldown;
+        }
+
+        MoveToward(roamTarget);
+    }
+
+    private bool HasValidAnimalTarget()
+    {
+        return FindClosestAnimal() != null;
+    }
+
+
+
+    private Vector3 GetRandomEscapePoint()
+    {
+        float side = Random.value < 0.5f ? -29.5f : 29.5f; // left or right side
+        float z = Random.Range(-29.5f, 29.5f);
+        return new Vector3(side, 0f, z);
     }
 
     // Hunt mode: destroy nearest animal in range
     void HuntNearestAnimal()
     {
+
         GameObject target = FindClosestAnimal();
 
         if (target == null) return;
 
         MoveToward(target.transform.position);
 
-        if (Vector3.Distance(transform.position, target.transform.position) <= killRange)
+        if (Time.time >= nextInteractionTime && Vector3.Distance(transform.position, target.transform.position) <= killRange)
         {
             Debug.Log("Poacher hunted an animal.");
             Destroy(target);
+            nextInteractionTime = Time.time + interactionCooldown;
         }
     }
 
     // Capture mode: carry animal to zone
     void CaptureNearestAnimal()
     {
+
         if (capturedAnimal == null)
         {
             GameObject target = FindClosestAnimal();
@@ -59,24 +119,27 @@ public class PoacherBehavior : MonoBehaviour
 
             MoveToward(target.transform.position);
 
-            if (Vector3.Distance(transform.position, target.transform.position) <= killRange)
+            if (Time.time >= nextInteractionTime && Vector3.Distance(transform.position, target.transform.position) <= killRange)
             {
                 capturedAnimal = target;
                 capturedAnimal.transform.SetParent(this.transform);
                 capturedAnimal.GetComponent<AnimalBehavior>().enabled = false;
                 capturedAnimal.transform.localPosition = new Vector3(0, 0, 1f);
+                escapeTarget = GetRandomEscapePoint();
                 Debug.Log("Poacher captured an animal.");
+                nextInteractionTime = Time.time + interactionCooldown;
             }
         }
         else
         {
-            MoveToward(captureZone.position);
+            MoveToward(escapeTarget);
 
-            if (Vector3.Distance(transform.position, captureZone.position) <= 1.5f)
+            if (Vector3.Distance(transform.position, escapeTarget) <= 1.5f)
             {
                 Debug.Log("Poacher delivered captured animal.");
                 Destroy(capturedAnimal);
                 capturedAnimal = null;
+                nextInteractionTime = Time.time + interactionCooldown;
             }
         }
     }

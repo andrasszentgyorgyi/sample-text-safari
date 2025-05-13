@@ -88,7 +88,8 @@ MonoBehaviour:
   animalDetectionRadius: 10
   killRange: 2
   moveSpeed: 3
-  captureZone: {fileID: 0}
+  roamCooldown: 5
+  interactionCooldown: 120
   isVisibleToPlayer: 1
 --- !u!65 &4791721525219227842
 BoxCollider:

@@ -11,6 +11,9 @@ public class PoacherSpawner : MonoBehaviour
     public float spawnRangeZ = 17f;
 
     public bool randomizeMode = true;
+
+    public float poacherInteractionCooldown = 60f;
+
     public PoacherBehavior.PoacherMode fixedMode = PoacherBehavior.PoacherMode.Hunt;
 
     private void Start()
@@ -37,11 +40,15 @@ public class PoacherSpawner : MonoBehaviour
 
         Vector3 spawnPos = spawnPoint.position + offset;
         GameObject poacher = Instantiate(poacherPrefab, spawnPos, Quaternion.identity);
+        
+
 
         // Optional: randomize poacher mode
         PoacherBehavior behavior = poacher.GetComponent<PoacherBehavior>();
+        
         if (behavior != null)
         {
+            behavior.interactionCooldown = poacherInteractionCooldown;
             behavior.currentMode = randomizeMode
                 ? (Random.value > 0.5f ? PoacherBehavior.PoacherMode.Hunt : PoacherBehavior.PoacherMode.Capture)
                 : fixedMode;
