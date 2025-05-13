@@ -78,6 +78,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d755fd8353899bf448fa634c1a1b9022, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3367985359390308741}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d755fd8353899bf448fa634c1a1b9022, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5937427343534030525}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d755fd8353899bf448fa634c1a1b9022, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1172055516339594620}
   m_SourcePrefab: {fileID: 100100000, guid: d755fd8353899bf448fa634c1a1b9022, type: 3}
 --- !u!1 &1870068847041759461 stripped
 GameObject:
@@ -117,3 +123,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.61173946, y: 1.2493399, z: 0.65489995}
   m_Center: {x: -0.022289664, y: 0.62466997, z: -0.001975}
+--- !u!114 &-5937427343534030525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870068847041759461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bff38966a7fc0347b757ebb34a75c3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  price: 25
+--- !u!114 &-1172055516339594620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870068847041759461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1216ca2cefd62b6459c62aec340ba1ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sellMultiplier: 1

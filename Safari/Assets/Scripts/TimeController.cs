@@ -59,6 +59,11 @@ public class TimeController : MonoBehaviour
 
                 if (day % 7 == 1)
                     week++;
+
+                if (day % 30 == 0)
+                {
+                    GameProgressTracker.Instance.EvaluateMonth();
+                }
             }
         }
 

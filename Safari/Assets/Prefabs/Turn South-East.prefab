@@ -193,6 +193,8 @@ GameObject:
   - component: {fileID: 6220396509764678239}
   - component: {fileID: 5897156510616739590}
   - component: {fileID: 5865779610354857064}
+  - component: {fileID: -5394635305880455264}
+  - component: {fileID: -4215933215037144602}
   m_Layer: 0
   m_Name: Turn South-East
   m_TagString: Untagged
@@ -275,3 +277,30 @@ MonoBehaviour:
   next: {fileID: 0}
   previous: {fileID: 0}
   isStartingRoad: 0
+  isEndingRoad: 0
+--- !u!114 &-5394635305880455264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7446448431292753958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1216ca2cefd62b6459c62aec340ba1ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sellMultiplier: 1
+--- !u!114 &-4215933215037144602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7446448431292753958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bff38966a7fc0347b757ebb34a75c3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  price: 25

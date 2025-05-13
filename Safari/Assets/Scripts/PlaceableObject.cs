@@ -12,7 +12,7 @@ public class PlaceableObject : MonoBehaviour
     {
         BoxCollider collider = gameObject.GetComponent<BoxCollider>();
         Vertices = new Vector3[4];
-        Vertices[0] = collider.center+ new Vector3(-collider.size.x, -collider.size.y, -collider.size.z)* 0.5f;
+        Vertices[0] = collider.center + new Vector3(-collider.size.x, -collider.size.y, -collider.size.z) * 0.5f;
         Vertices[1] = collider.center + new Vector3(collider.size.x, -collider.size.y, -collider.size.z) * 0.5f;
         Vertices[2] = collider.center + new Vector3(collider.size.x, -collider.size.y, collider.size.z) * 0.5f;
         Vertices[3] = collider.center + new Vector3(-collider.size.x, -collider.size.y, collider.size.z) * 0.5f;
@@ -53,7 +53,16 @@ public class PlaceableObject : MonoBehaviour
 
         OnPlace();
 
-        //put here stuff to happen on place
+        AnimalTypeComponent animal = gameObject.GetComponent<AnimalTypeComponent>();
+        if (animal != null)
+        {
+            if (animal.type == AnimalType.Herbivore)
+                GameProgressTracker.Instance.currentHerbivores++;
+            else if (animal.type == AnimalType.Carnivore)
+                GameProgressTracker.Instance.currentCarnivores++;
+            GameProgressTracker.Instance.currentAnimals++;
+        }
+
     }
 
     protected virtual void OnPlace() { return; }

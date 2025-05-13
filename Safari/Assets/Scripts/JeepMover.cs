@@ -47,7 +47,8 @@ public class JeepMover : MonoBehaviour
 
     void Start()
     {
-        if (!isParked){
+        if (!isParked)
+        {
             SetNextRoad();
         }
     }
@@ -105,6 +106,8 @@ public class JeepMover : MonoBehaviour
                     //Debug.Log("A visitor has completed the safari");
                 }
 
+                MoneyManager.Instance.AddMoney(100);
+                Debug.Log("+100 pénz a dzsipp indulásáért!");
                 passengerCount = 0;
             }
 
