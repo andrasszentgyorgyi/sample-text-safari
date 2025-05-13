@@ -1,17 +1,22 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AnimalBehavior : MonoBehaviour
 {
+    public string animalName;
+    public float childSize = 0.2f;
+    public float adultSize = 0.4f;
     public AnimalType type;
     public AnimalStats stats;
     public AnimalState currentState = AnimalState.Idle;
 
     private int restHoursLeft = 0;
+    private int birthCooldown = 0;
 
-    private Vector3 moveTo = Vector3.zero;
+    public Vector3 MoveTo { get; private set; } = Vector3.zero;
     private float speed = 2f;
     public float baseSpeed = 2f;
     public float huntSpeed = 4f;
@@ -19,6 +24,7 @@ public class AnimalBehavior : MonoBehaviour
     private readonly HashSet<Vector3> foodDiscovered = new();
     private readonly HashSet<Vector3> waterDiscovered = new();
     private Transform huntTarget = null;
+    public Transform partner = null;
 
     void OnEnable()
     {
@@ -32,7 +38,8 @@ public class AnimalBehavior : MonoBehaviour
 
     void Awake()
     {
-        stats = new AnimalStats(); // minden állat külön példányt kap
+        stats = new AnimalStats(); // every animal gets a new instance
+        transform.localScale = Vector3.one * childSize;
         ChooseRandomDestination();
     }
 
@@ -40,15 +47,22 @@ public class AnimalBehavior : MonoBehaviour
     {
         if (currentState == AnimalState.SeekingFood && huntTarget != null)
         {
-            moveTo = huntTarget.position;
+            MoveTo = huntTarget.position;
         }
 
-        if (Vector3.Distance(transform.position, moveTo) > 0.1f)
+        if (currentState == AnimalState.Copulating && partner != null)
         {
-            transform.LookAt(moveTo);
+            // Debug.Log("chasing partner");
+            MoveTo = partner.position;
+        }
+
+        // movement
+        if (currentState != AnimalState.Resting && Vector3.Distance(transform.position, MoveTo) > 0.05f)
+        {
+            transform.LookAt(MoveTo);
             transform.position = Vector3.MoveTowards(
                 transform.position,
-                moveTo,
+                MoveTo,
                 speed * (float)TimeController.Instance.currentSpeed * Time.deltaTime
             );
         }
@@ -57,60 +71,112 @@ public class AnimalBehavior : MonoBehaviour
             ChooseRandomDestination();
         }
 
-        Collider[] colliders = Physics.OverlapSphere(transform.position, 10f);
         huntTarget = null;
+        partner = null;
         speed = baseSpeed;
 
-        foreach (var coll in colliders)
+        CheckInRadius(10f, coll =>
         {
+            // discover food
             if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("plant"))
             {
                 foodDiscovered.Add(coll.transform.position);
             }
 
+            // discover water
             if (coll.gameObject.CompareTag("water"))
             {
                 waterDiscovered.Add(coll.transform.position);
             }
-        }
+
+            // copulate
+            var animal = coll.gameObject.GetComponent<AnimalBehavior>();
+
+            if (currentState != AnimalState.Copulating && animal != null
+                && animalName == animal.animalName
+                && stats.IsAdult && animal.stats.IsAdult
+                && birthCooldown == 0 && animal.birthCooldown <= 2
+                )
+            {
+                currentState = AnimalState.Copulating;
+                Debug.Log($"{gameObject.name} copulating state");
+            }
+
+            if (currentState == AnimalState.Copulating && animal != null)
+            {
+                partner = animal.transform;
+            }
+
+            // run away from predator
+            if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("carnivore"))
+            {
+                transform.LookAt(coll.transform);
+                transform.Rotate(0f, 180f, 0f);
+                MoveTo = transform.position + transform.forward * 5f;
+                MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
+            }
+        });
 
         if (type == AnimalType.Carnivore && currentState == AnimalState.SeekingFood)
         {
-            colliders = Physics.OverlapSphere(transform.position, 25f);
-
-            foreach (var coll in colliders)
+            CheckInRadius(22f, coll =>
             {
+                // hunt prey
                 if (coll.gameObject.CompareTag("herbivore"))
                 {
                     huntTarget = coll.transform;
                     speed = huntSpeed;
                 }
-            }
+            });
         }
 
-        colliders = Physics.OverlapSphere(transform.position, 1.5f);
-
-        foreach (var coll in colliders)
+        CheckInRadius(0.75f, coll =>
         {
-            if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("plant") && currentState == AnimalState.SeekingFood)
+            if (type == AnimalType.Herbivore && currentState == AnimalState.SeekingFood && coll.gameObject.CompareTag("plant"))
             {
                 Eat();
             }
 
-            if (type == AnimalType.Carnivore && coll.gameObject.CompareTag("herbivore") && currentState == AnimalState.SeekingFood)
+            // kill prey
+            if (type == AnimalType.Carnivore && currentState == AnimalState.SeekingFood && coll.gameObject.CompareTag("herbivore"))
             {
                 Destroy(coll.gameObject, 0.5f / (float)TimeController.Instance.currentSpeed);
                 Eat();
             }
 
-
-
             if (coll.gameObject.CompareTag("water") && currentState == AnimalState.SeekingWater)
             {
                 Drink();
             }
+
+            if (currentState == AnimalState.Copulating && partner != null && ReferenceEquals(coll.gameObject, partner.gameObject))
+            {
+                // TODO: call copulate logic in parkmanager
+                Debug.Log($"{gameObject.name}: copulate");
+                currentState = AnimalState.Resting;
+                restHoursLeft = 2;
+                birthCooldown = 8;
+                partner = null;
+            }
+        });
+
+        if (currentState != AnimalState.Copulating)
+        {
+            // group movement
+            CheckInRadius(12f, coll =>
+            {
+                if (coll.gameObject.CompareTag(gameObject.tag) && Vector3.Distance(transform.position, coll.gameObject.transform.position) > 5f)
+                {
+                    transform.LookAt(coll.gameObject.transform);
+                    transform.Rotate(0f, UnityEngine.Random.Range(-20f, 20f), 0f);
+                    MoveTo = transform.position + transform.forward * 5f;
+                    MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
+                }
+            });
         }
     }
+
+
 
     void Tick()
     {
@@ -121,19 +187,15 @@ public class AnimalBehavior : MonoBehaviour
         }
 
         stats.age += 1f;
+        transform.localScale = Vector3.one * Mathf.Lerp(childSize, adultSize, stats.age / stats.maxAge);
         stats.hunger += stats.hungerRate;
         stats.thirst += stats.thirstRate;
 
-        if (stats.hunger >= 100f || stats.thirst >= 100f)
+        if (stats.hunger >= 100f || stats.thirst >= 100f || stats.age > stats.maxAge)
         {
             currentState = AnimalState.Dead;
             // Debug.Log($"{name} meghalt éhségtől vagy szomjúságtól.");
             return;
-        }
-
-        if (stats.age > stats.maxAge)
-        {
-            currentState = AnimalState.Dead;
         }
 
         if (stats.IsHungry)
@@ -162,7 +224,25 @@ public class AnimalBehavior : MonoBehaviour
                 {
                     currentState = AnimalState.Idle;
                 }
+
                 break;
+        }
+
+
+        if (birthCooldown > 0)
+        {
+            birthCooldown--;
+        }
+    }
+
+    void CheckInRadius(float r, Action<Collider> f)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, r);
+
+        foreach (var coll in colliders)
+        {
+            if (coll.gameObject == gameObject) continue;
+            f(coll);
         }
     }
 
@@ -171,20 +251,21 @@ public class AnimalBehavior : MonoBehaviour
         stats.hunger = 0f;
         currentState = AnimalState.Resting;
         restHoursLeft = 3;
-        Debug.Log($"{name} evett, most pihen.");
+        // Debug.Log($"{name} evett, most pihen.");
     }
 
     void Drink()
     {
         stats.thirst = 0f;
         currentState = AnimalState.Idle;
-        Debug.Log($"{name} ivott, most nyugodtan visszatér.");
+        // Debug.Log($"{name} ivott, most nyugodtan visszatér.");
     }
 
     void FindWater()
     {
         if (waterDiscovered.Count < 1)
         {
+            ChooseRandomDestination();
             return;
         }
 
@@ -197,14 +278,15 @@ public class AnimalBehavior : MonoBehaviour
             }
         );
 
-        moveTo = closest;
+        MoveTo = closest;
     }
 
     void FindFood()
     {
-        Debug.Log("seeking food " + foodDiscovered.Count);
+        // Debug.Log("seeking food " + foodDiscovered.Count);
         if (foodDiscovered.Count < 1)
         {
+            ChooseRandomDestination();
             return;
         }
 
@@ -217,12 +299,12 @@ public class AnimalBehavior : MonoBehaviour
             }
         );
 
-        moveTo = closest;
+        MoveTo = closest;
     }
 
     void ChooseRandomDestination()
     {
-        moveTo = UnityEngine.Random.insideUnitSphere * 40;
-        moveTo.y = 0f;
+        MoveTo = UnityEngine.Random.insideUnitSphere * 40f;
+        MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
     }
 }

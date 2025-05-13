@@ -15,8 +15,8 @@ public class AnimalStats
         thirst = 0f;
         age = 0f;
         maxAge = 100f;
-        hungerRate = 5f;
-        thirstRate = 4f;
+        hungerRate = 2f;
+        thirstRate = 1.5f;
     }
 
     public bool IsHungry => hunger >= 50f;

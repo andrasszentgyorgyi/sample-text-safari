@@ -6,5 +6,6 @@ public enum AnimalState
     Eating,
     Drinking,
     Resting,
+    Copulating,
     Dead
 }
