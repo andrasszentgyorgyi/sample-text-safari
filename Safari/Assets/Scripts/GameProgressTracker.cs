@@ -18,6 +18,7 @@ public class GameProgressTracker : MonoBehaviour
     public int currentHerbivores;
     public int currentCarnivores;
     public int currentMoney;
+    public int currentAnimals;
 
     private int consecutiveValidMonths = 0;
 
@@ -57,7 +58,7 @@ public class GameProgressTracker : MonoBehaviour
         Debug.Log($"📊 Hónap végi értékek: {currentVisitors} látogató, {currentHerbivores} növényevő, {currentCarnivores} húsevő, {currentMoney} pénz");
 
         // Azonnali bukás: csőd vagy állatkipusztulás
-        if (currentMoney < 0 || (currentHerbivores + currentCarnivores) == 0)
+        if (currentMoney < 0 || currentAnimals == 0)
         {
             LoseGame("Csőd vagy összes állat kipusztult.");
             return;

@@ -28,6 +28,12 @@ public class SellableObject : MonoBehaviour
                 }
             }
         }
+        
+        AnimalTypeComponent animal = GetComponent<AnimalTypeComponent>();
+        if (animal != null)
+        {
+            GameProgressTracker.Instance.currentAnimals--;
+        }
 
         // Objektum törlése
         Destroy(gameObject);
