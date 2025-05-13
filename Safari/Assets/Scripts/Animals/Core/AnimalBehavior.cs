@@ -39,6 +39,7 @@ public class AnimalBehavior : MonoBehaviour
     void Awake()
     {
         stats = new AnimalStats(); // every animal gets a new instance
+        currentState = AnimalState.Idle;
         transform.localScale = Vector3.one * childSize;
         ChooseRandomDestination();
     }
@@ -151,11 +152,11 @@ public class AnimalBehavior : MonoBehaviour
 
             if (currentState == AnimalState.Copulating && partner != null && ReferenceEquals(coll.gameObject, partner.gameObject))
             {
-                // TODO: call copulate logic in parkmanager
-                Debug.Log($"{gameObject.name}: copulate");
+                AnimalManager.Instance.Copulate(gameObject, partner.gameObject);
+                Debug.Log($"age: {stats.age} {gameObject.name}: copulate");
                 currentState = AnimalState.Resting;
                 restHoursLeft = 2;
-                birthCooldown = 8;
+                birthCooldown = 10;
                 partner = null;
             }
         });
@@ -251,14 +252,13 @@ public class AnimalBehavior : MonoBehaviour
         stats.hunger = 0f;
         currentState = AnimalState.Resting;
         restHoursLeft = 3;
-        // Debug.Log($"{name} evett, most pihen.");
     }
 
     void Drink()
     {
         stats.thirst = 0f;
-        currentState = AnimalState.Idle;
-        // Debug.Log($"{name} ivott, most nyugodtan visszatér.");
+        currentState = AnimalState.Resting;
+        restHoursLeft = 1;
     }
 
     void FindWater()
