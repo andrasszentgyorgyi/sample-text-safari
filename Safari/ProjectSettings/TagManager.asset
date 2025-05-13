@@ -10,6 +10,7 @@ TagManager:
   - herbivore
   - Drone
   - Jeep
+  - carnivore
   - Carnivore
   layers:
   - Default
