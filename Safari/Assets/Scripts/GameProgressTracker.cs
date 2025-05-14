@@ -43,10 +43,10 @@ public class GameProgressTracker : MonoBehaviour
         switch (currentDifficulty)
         {
             case Difficulty.Easy:
-                minVisitors = 10;
-                minHerbivores = 3;
-                minCarnivores = 2;
-                minMoney = 500;
+                minVisitors = 4; //changing temporarily
+                minHerbivores = 1; //ct
+                minCarnivores = 1; //ct
+                minMoney = 10;//changing temporarily
                 break;
             case Difficulty.Medium:
                 minVisitors = 15;
@@ -54,7 +54,7 @@ public class GameProgressTracker : MonoBehaviour
                 minCarnivores = 3;
                 minMoney = 750;
                 break;
-            case Difficulty.Hard:
+            case Difficulty.Hard: 
                 minVisitors = 20;
                 minHerbivores = 6;
                 minCarnivores = 4;
