@@ -36,7 +36,8 @@ public class PoacherBehavior : MonoBehaviour
 
     void Update()
     {
-
+        if (TimeController.Instance == null || TimeController.Instance.isPaused)
+            return;
 
         if (currentMode == PoacherMode.Hunt)
         {
@@ -61,6 +62,7 @@ public class PoacherBehavior : MonoBehaviour
             }
         }
     }
+
 
 
     private void Roam()
