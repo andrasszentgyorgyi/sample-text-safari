@@ -77,7 +77,7 @@ PrefabInstance:
       addedObject: {fileID: -6798781957666024037}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ee67734e471924e8e1034b9421da13, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6625176081675632700}
+      addedObject: {fileID: -1967955769544142509}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ee67734e471924e8e1034b9421da13, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1262827672020865028}
@@ -111,7 +111,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.37430996, y: 0.24293299, z: 0.3356878}
   m_Center: {x: 0, y: 0.121466495, z: 0}
---- !u!114 &6625176081675632700
+--- !u!114 &-1967955769544142509
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 777241936131646875}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6204d4c8156d3e74087fb40fc9b89cba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dff791274a8348198ec8277a2b359a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &-1262827672020865028

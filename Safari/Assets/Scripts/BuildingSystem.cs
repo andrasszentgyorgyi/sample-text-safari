@@ -41,6 +41,15 @@ public class BuildingSystem : MonoBehaviour
                 if (TrytoPlace(objectToPlace))
                 {
                     objectToPlace.place();
+                    var animal = objectToPlace.GetComponent<AnimalTypeComponent>();
+                    if (animal != null)
+                    {
+                        if (animal.type == AnimalType.Herbivore)
+                            GameProgressTracker.Instance.currentHerbivores++;
+                        else if (animal.type == AnimalType.Carnivore)
+                            GameProgressTracker.Instance.currentCarnivores++;
+                    }
+                    GameProgressTracker.Instance.currentAnimals++;
                 }
                 else
                 {

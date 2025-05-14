@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameProgressTracker : MonoBehaviour
 {
@@ -20,12 +21,21 @@ public class GameProgressTracker : MonoBehaviour
     public int currentMoney;
     public int currentAnimals;
 
+    [Header("Játékvégi UI panelek")]
+    public GameObject gameOverPanel;
+    public GameObject gameWinPanel;
+
     private int consecutiveValidMonths = 0;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         ApplyDifficultySettings();
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+        if (gameWinPanel != null)
+            gameWinPanel.SetActive(false);
     }
 
     private void ApplyDifficultySettings()
@@ -57,14 +67,12 @@ public class GameProgressTracker : MonoBehaviour
     {
         Debug.Log($"📊 Hónap végi értékek: {currentVisitors} látogató, {currentHerbivores} növényevő, {currentCarnivores} húsevő, {currentMoney} pénz");
 
-        // Azonnali bukás: csőd vagy állatkipusztulás
         if (currentMoney < 0 || currentAnimals == 0)
         {
             LoseGame("Csőd vagy összes állat kipusztult.");
             return;
         }
 
-        // Feltételek ellenőrzése
         bool allGood =
             currentVisitors >= minVisitors &&
             currentHerbivores >= minHerbivores &&
@@ -85,8 +93,7 @@ public class GameProgressTracker : MonoBehaviour
             WinGame();
         }
 
-        // Havonta újra számoljuk a látogatókat
-        currentVisitors = 0;
+        currentMoney = 0;
     }
 
     private int GetTargetMonths()
@@ -103,13 +110,29 @@ public class GameProgressTracker : MonoBehaviour
     private void WinGame()
     {
         Debug.Log("🎉 GYŐZELEM! Teljesítetted a feltételeket egymást követő hónapokon át.");
-        // TODO: UI panel vagy jelenetváltás
+        Time.timeScale = 0f;
+        if (gameWinPanel != null)
+            gameWinPanel.SetActive(true);
     }
 
     private void LoseGame(string reason)
     {
         Debug.Log($"❌ VERESÉG! Ok: {reason}");
-        // TODO: UI panel vagy jelenetváltás
+        Time.timeScale = 0f;
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ReturnToMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Main Menu"); // ha más a menü jeleneted neve, írd át
     }
 
     public void SetStats(int visitors, int herbivores, int carnivores, int money)

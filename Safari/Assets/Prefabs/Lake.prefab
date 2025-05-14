@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4404551715328156174}
   - component: {fileID: 7860696704552538181}
   - component: {fileID: 8362716688675971736}
-  - component: {fileID: 5652281819693392347}
+  - component: {fileID: 7887379780553226652}
   m_Layer: 0
   m_Name: Lake
   m_TagString: water
@@ -109,7 +109,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5652281819693392347
+--- !u!114 &7887379780553226652
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,6 +118,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4761094124104764966}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6204d4c8156d3e74087fb40fc9b89cba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dff791274a8348198ec8277a2b359a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

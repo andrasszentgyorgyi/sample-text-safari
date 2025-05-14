@@ -180,6 +180,12 @@ public class AnimalBehavior : MonoBehaviour
     {
         if (currentState == AnimalState.Dead)
         {
+
+            if (type == AnimalType.Herbivore)
+                GameProgressTracker.Instance.currentHerbivores--;
+            else if (type == AnimalType.Carnivore)
+                GameProgressTracker.Instance.currentCarnivores--;
+            GameProgressTracker.Instance.currentAnimals--;
             Destroy(gameObject);
             return;
         }
@@ -252,6 +258,7 @@ public class AnimalBehavior : MonoBehaviour
 
         foreach (var coll in colliders)
         {
+            if (coll == null) continue;
             if (coll.gameObject == gameObject) continue;
             f(coll);
         }
@@ -321,9 +328,9 @@ public class AnimalBehavior : MonoBehaviour
     void RestrictDestination()
     {
         MoveTo = new Vector3(
-            Mathf.Clamp(MoveTo.x, -30f, 30f),
+            Mathf.Clamp(MoveTo.x, -29f, 29f),
             0f,
-            Mathf.Clamp(MoveTo.x, -30f, 30f)
+            Mathf.Clamp(MoveTo.x, -29f, 29f)
         );
     }
 }

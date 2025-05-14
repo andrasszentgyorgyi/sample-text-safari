@@ -11,7 +11,7 @@ TagManager:
   - Drone
   - Jeep
   - carnivore
-  - Carnivore
+  - unplaced
   layers:
   - Default
   - TransparentFX
