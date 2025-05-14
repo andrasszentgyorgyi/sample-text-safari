@@ -8,7 +8,7 @@ public class VisitorSpawner : MonoBehaviour
     public GameObject[] visitorPrefabs;
     public Transform spawnPoint;
     public float baseSpawnInterval = 5f;      // Seconds between spawns at game speed = 1
-    public float gameSpeed = 1f;              // Multiplier (1x, 2x, etc.)
+    //public float gameSpeed = 1f;              // Multiplier (1x, 2x, etc.)
 
     [Header("Tracking")]
     public Queue<GameObject> visitorQueue = new Queue<GameObject>();
@@ -23,7 +23,13 @@ public class VisitorSpawner : MonoBehaviour
     {
         while (true)
         {
-            float delay = baseSpawnInterval / gameSpeed;
+            // Wait until game is not paused
+            while (TimeController.Instance.isPaused)
+            {
+                yield return null;
+            }
+
+            float delay = baseSpawnInterval / (int)TimeController.Instance.currentSpeed;
             yield return new WaitForSeconds(delay);
 
             if (visitorQueue.Count >= maxVisitors) continue;
@@ -31,6 +37,8 @@ public class VisitorSpawner : MonoBehaviour
             SpawnVisitor();
         }
     }
+
+
 
     private void SpawnVisitor()
     {

@@ -55,11 +55,17 @@ public class JeepMover : MonoBehaviour
 
     void Update()
     {
-        if (isPaused || isParked) return;
+        if (isPaused || isParked || TimeController.Instance == null || TimeController.Instance.isPaused) return;
+
 
         if (nextRoad == null) return;
 
-        transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            targetPos,
+            speed * Time.deltaTime * (int)TimeController.Instance.currentSpeed
+        );
+
 
         if (Vector3.Distance(transform.position, targetPos) < 0.05f)
         {
