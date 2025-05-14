@@ -114,7 +114,7 @@ public class AnimalBehavior : MonoBehaviour
                 transform.LookAt(coll.transform);
                 transform.Rotate(0f, 180f, 0f);
                 MoveTo = transform.position + transform.forward * 5f;
-                MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
+                RestrictDestination();
             }
 
             // avoid overlapping
@@ -240,7 +240,7 @@ public class AnimalBehavior : MonoBehaviour
                     transform.LookAt(coll.gameObject.transform);
                     transform.Rotate(0f, UnityEngine.Random.Range(-20f, 20f), 0f);
                     MoveTo = transform.position + transform.forward * 10f;
-                    MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
+                    RestrictDestination();
                 }
             });
         }
@@ -314,7 +314,16 @@ public class AnimalBehavior : MonoBehaviour
 
     void ChooseRandomDestination()
     {
-        MoveTo = UnityEngine.Random.insideUnitSphere * 40f;
-        MoveTo = new Vector3(MoveTo.x, 0f, MoveTo.z);
+        MoveTo = UnityEngine.Random.insideUnitSphere * 45f;
+        RestrictDestination();
+    }
+
+    void RestrictDestination()
+    {
+        MoveTo = new Vector3(
+            Mathf.Clamp(MoveTo.x, -30f, 30f),
+            0f,
+            Mathf.Clamp(MoveTo.x, -30f, 30f)
+        );
     }
 }
