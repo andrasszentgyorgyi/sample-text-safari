@@ -84,7 +84,7 @@ PrefabInstance:
       addedObject: {fileID: 7929333933826031509}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c11ba6cc59d0abc419f4dd8843eecf9b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 215424681291927972}
+      addedObject: {fileID: 3082420242067891332}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c11ba6cc59d0abc419f4dd8843eecf9b, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4744848668876443408}
@@ -109,6 +109,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d7bf3c62a39e744e9a92be218ab6704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animalName: 
+  childSize: 0.2
+  adultSize: 0.4
   type: 0
   stats:
     hunger: 0
@@ -120,6 +123,7 @@ MonoBehaviour:
   currentState: 0
   baseSpeed: 2
   huntSpeed: 4
+  partner: {fileID: 0}
 --- !u!65 &7929333933826031509
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -141,7 +145,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.9, y: 4.622269, z: 3.9571106}
   m_Center: {x: 0, y: 2.5106957, z: 0.25664598}
---- !u!114 &215424681291927972
+--- !u!114 &3082420242067891332
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -150,7 +154,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3935850556025238858}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6204d4c8156d3e74087fb40fc9b89cba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dff791274a8348198ec8277a2b359a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &-4744848668876443408
