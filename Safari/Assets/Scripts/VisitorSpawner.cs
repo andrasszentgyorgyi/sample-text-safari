@@ -23,6 +23,12 @@ public class VisitorSpawner : MonoBehaviour
     {
         while (true)
         {
+            // Wait until game is not paused
+            while (TimeController.Instance.isPaused)
+            {
+                yield return null;
+            }
+
             float delay = baseSpawnInterval / (int)TimeController.Instance.currentSpeed;
             yield return new WaitForSeconds(delay);
 
@@ -31,6 +37,7 @@ public class VisitorSpawner : MonoBehaviour
             SpawnVisitor();
         }
     }
+
 
 
     private void SpawnVisitor()
