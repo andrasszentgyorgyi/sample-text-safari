@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
     {
         GameManager.Instance.PlayerName = nameInput.text;
         // Load the next scene
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("Assets/Scenes/GameScene.unity");
     }
 
     public void QuitGame()
