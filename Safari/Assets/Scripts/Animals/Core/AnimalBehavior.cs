@@ -180,6 +180,12 @@ public class AnimalBehavior : MonoBehaviour
     {
         if (currentState == AnimalState.Dead)
         {
+
+            if (type == AnimalType.Herbivore)
+                GameProgressTracker.Instance.currentHerbivores--;
+            else if (type == AnimalType.Carnivore)
+                GameProgressTracker.Instance.currentCarnivores--;
+            GameProgressTracker.Instance.currentAnimals--;
             Destroy(gameObject);
             return;
         }

@@ -105,6 +105,16 @@ public class PoacherBehavior : MonoBehaviour
             Debug.Log("Poacher hunted an animal.");
             Destroy(target);
             nextInteractionTime = Time.time + interactionCooldown;
+            
+            var animal = target.GetComponent<AnimalTypeComponent>();
+            if (animal != null)
+            {
+                if (animal.type == AnimalType.Herbivore)
+                    GameProgressTracker.Instance.currentHerbivores--;
+                else if (animal.type == AnimalType.Carnivore)
+                    GameProgressTracker.Instance.currentCarnivores--;
+            }
+            GameProgressTracker.Instance.currentAnimals--;
         }
     }
 
@@ -128,6 +138,16 @@ public class PoacherBehavior : MonoBehaviour
                 escapeTarget = GetRandomEscapePoint();
                 Debug.Log("Poacher captured an animal.");
                 nextInteractionTime = Time.time + interactionCooldown;
+
+                var animal = target.GetComponent<AnimalTypeComponent>();
+                if (animal != null)
+                {
+                    if (animal.type == AnimalType.Herbivore)
+                        GameProgressTracker.Instance.currentHerbivores--;
+                    else if (animal.type == AnimalType.Carnivore)
+                        GameProgressTracker.Instance.currentCarnivores--;
+                }
+                GameProgressTracker.Instance.currentAnimals--;
             }
         }
         else

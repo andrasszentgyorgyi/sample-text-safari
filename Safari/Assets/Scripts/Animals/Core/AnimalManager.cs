@@ -30,6 +30,16 @@ public class AnimalManager : MonoBehaviour
 
         Instantiate(animal1, pos, rot);
         blacklist.Add(animal2);
+
+        var animal = animal1.GetComponent<AnimalTypeComponent>();
+        if (animal != null)
+        {
+            if (animal.type == AnimalType.Herbivore)
+                GameProgressTracker.Instance.currentHerbivores++;
+            else if (animal.type == AnimalType.Carnivore)
+                GameProgressTracker.Instance.currentCarnivores++;
+        }
+        GameProgressTracker.Instance.currentAnimals++;
     }
 
 }

@@ -73,6 +73,7 @@ public class JeepMover : MonoBehaviour
                     // Load new visitors and start next safari
                     List<GameObject> visitors = visitorSpawner.GetVisitors(4);
                     passengerCount = visitors.Count;
+                    GameProgressTracker.Instance.currentVisitors += passengerCount;
                     Debug.Log($"{gameObject.name} loaded {passengerCount} new visitors.");
                 }
                 else
@@ -107,6 +108,8 @@ public class JeepMover : MonoBehaviour
                 }
 
                 MoneyManager.Instance.AddMoney(100);
+                GameProgressTracker.Instance.currentMoney += 100;
+                GameProgressTracker.Instance.currentVisitors -= 4;
                 Debug.Log("+100 pénz a dzsipp indulásáért!");
                 passengerCount = 0;
             }

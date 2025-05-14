@@ -32,6 +32,7 @@ public class JeepManager : MonoBehaviour
 
         if (visitorSpawner.visitorQueue.Count >= 4)
         {
+            GameProgressTracker.Instance.currentVisitors += 4;
             // Spawn immediately at start
             RoadConnector start = RoadNetwork.AllRoads.Find(r => r.isStartingRoad);
             if (start == null)
@@ -75,6 +76,7 @@ public class JeepManager : MonoBehaviour
             return;
         }
 
+        GameProgressTracker.Instance.currentVisitors += 4;
         JeepMover jeep = parkedJeeps[0];
         parkedJeeps.RemoveAt(0);
         Debug.Log("Activating a parked jeep.");
