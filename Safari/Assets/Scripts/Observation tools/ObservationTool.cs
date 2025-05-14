@@ -82,7 +82,16 @@ namespace Assets.Scripts.Observation_tools
             if (!active || collider.gameObject.tag != "Poacher") return;
             
             ObservationManager.manager.PoacherDetected(collider.gameObject);
+            PoacherBehavior pb =  collider.gameObject.GetComponent<PoacherBehavior>();
+            if (pb != null) pb.UpdateVisibility(true);
             
+        }
+        protected virtual void OnTriggerExit(Collider collider)
+        {
+            if (!active || collider.gameObject.tag != "Poacher") return;
+            PoacherBehavior pb = collider.gameObject.GetComponent<PoacherBehavior>();
+            if (pb != null) pb.UpdateVisibility(false);
+
         }
 
     }

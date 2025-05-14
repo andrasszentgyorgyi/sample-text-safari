@@ -10,7 +10,7 @@ public class PoacherBehavior : MonoBehaviour
     [Header("Detection & Behavior")]
     public float animalDetectionRadius = 10f;
     public float killRange = 2f;
-    public float moveSpeed = 1.5f;
+    public float moveSpeed = 0.3f;
 
     private Vector3 roamTarget;
     private float nextRoamTime = 0f;
@@ -29,8 +29,10 @@ public class PoacherBehavior : MonoBehaviour
     private Vector3 escapeTarget;
 
 
-    [Header("Debug")]
-    public bool isVisibleToPlayer = false;
+    private void Start()
+    {
+        UpdateVisibility(false);
+    }
 
     void Update()
     {
@@ -58,8 +60,6 @@ public class PoacherBehavior : MonoBehaviour
                 Roam();
             }
         }
-
-        UpdateVisibility();
     }
 
 
@@ -148,7 +148,7 @@ public class PoacherBehavior : MonoBehaviour
     void MoveToward(Vector3 targetPos)
     {
         Vector3 direction = (targetPos - transform.position).normalized;
-        transform.position += direction * moveSpeed * Time.deltaTime;
+        transform.position += direction * moveSpeed * Time.deltaTime * ((int)TimeController.Instance.currentSpeed);
         transform.LookAt(new Vector3(targetPos.x, transform.position.y, targetPos.z));
     }
 
@@ -175,34 +175,18 @@ public class PoacherBehavior : MonoBehaviour
         return closest;
     }
 
-    // Stealth: visible if within 8 units of any jeep
-    void UpdateVisibility()
+    
+    public void UpdateVisibility(bool visible)
     {
-        GameObject[] jeeps = GameObject.FindGameObjectsWithTag("Jeep");
-        bool visible = false;
+        //Debug.Log("visibility changed");
 
-        foreach (var jeep in jeeps)
-        {
-            float dist = Vector3.Distance(transform.position, jeep.transform.position);
-            if (dist <= 8f)
-            {
-                visible = true;
-                break;
-            }
-        }
-
-        if (visible != isVisibleToPlayer)
-        {
-            SetVisibility(visible);
-        }
-    }
-
-    void SetVisibility(bool visible)
-    {
-        isVisibleToPlayer = visible;
         foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
             r.enabled = visible;
         }
+
+
     }
+
+
 }
