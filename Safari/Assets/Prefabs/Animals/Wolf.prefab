@@ -87,6 +87,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 206252649775859028}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6886617557261693702}
   m_SourcePrefab: {fileID: 100100000, guid: fafb55f6da3000d4aaa4545fd17ebbc6, type: 3}
 --- !u!1 &7075571699168342000 stripped
 GameObject:
@@ -117,6 +120,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d7bf3c62a39e744e9a92be218ab6704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animalName: 
+  childSize: 0.2
+  adultSize: 0.4
   type: 1
   stats:
     hunger: 0
@@ -128,6 +134,7 @@ MonoBehaviour:
   currentState: 0
   baseSpeed: 2
   huntSpeed: 4
+  partner: {fileID: 0}
 --- !u!65 &3144007056492544550
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -175,3 +182,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sellMultiplier: 1
+--- !u!114 &6886617557261693702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075571699168342000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1acc287a0a86b47a87abc523f16d6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1

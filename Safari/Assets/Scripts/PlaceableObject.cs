@@ -52,17 +52,6 @@ public class PlaceableObject : MonoBehaviour
         Placed = true;
 
         OnPlace();
-
-        AnimalTypeComponent animal = gameObject.GetComponent<AnimalTypeComponent>();
-        if (animal != null)
-        {
-            if (animal.type == AnimalType.Herbivore)
-                GameProgressTracker.Instance.currentHerbivores++;
-            else if (animal.type == AnimalType.Carnivore)
-                GameProgressTracker.Instance.currentCarnivores++;
-            GameProgressTracker.Instance.currentAnimals++;
-        }
-
     }
 
     protected virtual void OnPlace() { return; }

@@ -85,8 +85,7 @@ public class GameProgressTracker : MonoBehaviour
             WinGame();
         }
 
-        // Havonta újra számoljuk a látogatókat
-        currentVisitors = 0;
+        currentMoney = 0;
     }
 
     private int GetTargetMonths()
