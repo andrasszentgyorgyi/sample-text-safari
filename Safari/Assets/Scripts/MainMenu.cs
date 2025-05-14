@@ -1,20 +1,23 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
+    public TMP_InputField nameInput;
+    public TMP_Dropdown difficultyDropdown;
 
-    public TMPro.TMP_InputField nameInput;
     public void PlayGame()
     {
         GameManager.Instance.PlayerName = nameInput.text;
-        // Load the next scene
+
+        GameManager.Instance.Difficulty = (GameProgressTracker.Difficulty)difficultyDropdown.value;
+
         SceneManager.LoadScene("Assets/Scenes/GameScene.unity");
     }
 
     public void QuitGame()
     {
-        // Quit the game
         Application.Quit();
     }
 }

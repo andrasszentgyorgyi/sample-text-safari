@@ -4,14 +4,15 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public string PlayerName;
+    public string PlayerName { get; set; }
+    public GameProgressTracker.Difficulty Difficulty { get; set; }
 
-    private void Awake()
+    void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(gameObject); // Ne törlődjön jelenetváltáskor
         }
         else
         {
