@@ -181,7 +181,7 @@ public class PoacherBehavior : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            if (hit.CompareTag("herbivore") || hit.CompareTag("Carnivore"))
+            if (hit.CompareTag("herbivore") || hit.CompareTag("carnivore"))
             {
                 float dist = Vector3.Distance(transform.position, hit.transform.position);
                 if (dist < closestDistance)

@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.Rangers;
 
 namespace Assets.Scripts.Observation_tools
 {
@@ -24,14 +25,10 @@ namespace Assets.Scripts.Observation_tools
 			if(knownPoachers.Contains(poacher)) return;
 			knownPoachers.Add(poacher);
 			Debug.Log("Poacher registered");
+			RangerManager.manager.AddTarget(poacher, 0);
 		}
 
-		public void AddRanger(GameObject ranger)
-		{
-			if(rangers.Contains(ranger)) return;
-			rangers.Add(ranger);
-
-		}
+		
 
 	}
 }

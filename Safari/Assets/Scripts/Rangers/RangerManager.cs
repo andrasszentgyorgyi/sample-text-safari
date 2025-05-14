@@ -53,6 +53,7 @@ namespace Assets.Scripts.Rangers
         {
             var ranger = Instantiate(rangerPrefab);
             rangers.Add(ranger.GetComponent<Ranger>());
+            MoneyManager.Instance.SpendMoney(rangerCost);
         }
 
         
