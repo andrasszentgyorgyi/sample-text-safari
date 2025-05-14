@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Collections;
 using UnityEngine;
 
 public class AnimalManager : MonoBehaviour
@@ -26,9 +25,10 @@ public class AnimalManager : MonoBehaviour
             return;
         }
 
-        Debug.Log($"AM: {animal1.name}");
+        Vector3 pos = animal1.transform.position + new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-2f, 2f));
+        Quaternion rot = animal1.transform.rotation * Quaternion.Euler(0f, Random.Range(20f, 340f), 0f);
 
-        Instantiate(animal1);
+        Instantiate(animal1, pos, rot);
         blacklist.Add(animal2);
     }
 
