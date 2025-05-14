@@ -23,6 +23,8 @@ public class TimeController : MonoBehaviour
 
     public delegate void HourPassed();
     public static event HourPassed OnHourPassed;
+    public delegate void MonthPassed();
+    public static event HourPassed OnMonthPassed;
 
     void Awake()
     {
@@ -59,6 +61,7 @@ public class TimeController : MonoBehaviour
 
                 if (day % 7 == 1)
                     week++;
+                OnMonthPassed?.Invoke();
 
                 if (day % 30 == 0)
                 {
