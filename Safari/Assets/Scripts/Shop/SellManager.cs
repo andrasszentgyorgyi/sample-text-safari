@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using Assets.Scripts.Rangers;
 
 public class SellManager : MonoBehaviour
 {
@@ -57,6 +58,13 @@ public class SellManager : MonoBehaviour
         SellableObject sellable = obj.GetComponent<SellableObject>();
         if (sellable != null)
         {
+            if(obj.tag == "carnivore")
+            {
+                BuyableObject buyable = GetComponent<BuyableObject>();
+                int value = buyable != null ? Mathf.RoundToInt(buyable.price * sellable.sellMultiplier) : 0;
+                RangerManager.manager.AddTarget(obj, value);
+                return;
+            }
             sellable.Sell();
         }
     }
