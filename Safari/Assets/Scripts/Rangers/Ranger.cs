@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UIElements;
+using UnityEditor.Tilemaps;
 using Assets.Scripts.Observation_tools;
 
 namespace Assets.Scripts.Rangers

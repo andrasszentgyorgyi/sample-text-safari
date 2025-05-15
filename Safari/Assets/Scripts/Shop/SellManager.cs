@@ -60,7 +60,7 @@ public class SellManager : MonoBehaviour
         {
             if(obj.tag == "carnivore")
             {
-                BuyableObject buyable = obj.GetComponent<BuyableObject>();
+                BuyableObject buyable = GetComponent<BuyableObject>();
                 int value = buyable != null ? Mathf.RoundToInt(buyable.price * sellable.sellMultiplier) : 0;
                 RangerManager.manager.AddTarget(obj, value);
                 return;

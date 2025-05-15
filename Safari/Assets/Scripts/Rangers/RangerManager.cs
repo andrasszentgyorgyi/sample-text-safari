@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 using NUnit.Framework;
+using UnityEditorInternal;
 using System.Linq;
 
 namespace Assets.Scripts.Rangers
