@@ -108,6 +108,14 @@ public class AnimalBehavior : MonoBehaviour
                 partner = animal.transform;
             }
 
+            // avoid overlapping
+            if (coll.gameObject.CompareTag(gameObject.tag)
+                && Vector3.Distance(transform.position, coll.transform.position) < 2f
+                && Vector3.Distance(MoveTo, animal.MoveTo) < 10f)
+            {
+                ChooseRandomDestination();
+            }
+
             // run away from predator
             if (type == AnimalType.Herbivore && coll.gameObject.CompareTag("carnivore"))
             {
@@ -115,14 +123,7 @@ public class AnimalBehavior : MonoBehaviour
                 transform.Rotate(0f, 180f, 0f);
                 MoveTo = transform.position + transform.forward * 5f;
                 RestrictDestination();
-            }
-
-            // avoid overlapping
-            if (coll.gameObject.CompareTag(gameObject.tag)
-                && Vector3.Distance(transform.position, coll.transform.position) < 2f
-                && Vector3.Distance(MoveTo, animal.MoveTo) < 10f)
-            {
-                ChooseRandomDestination();
+                transform.LookAt(MoveTo);
             }
         });
 
@@ -170,17 +171,12 @@ public class AnimalBehavior : MonoBehaviour
                 partner = null;
             }
         });
-
-
     }
-
-
 
     void Tick()
     {
         if (currentState == AnimalState.Dead)
         {
-
             if (type == AnimalType.Herbivore)
                 GameProgressTracker.Instance.currentHerbivores--;
             else if (type == AnimalType.Carnivore)
@@ -238,9 +234,10 @@ public class AnimalBehavior : MonoBehaviour
 
         if (currentState == AnimalState.Idle)
         {
-            // group movement
             CheckInRadius(12f, coll =>
             {
+                // group movement
+
                 if (coll.gameObject.CompareTag(gameObject.tag) && Vector3.Distance(transform.position, coll.gameObject.transform.position) > 6f)
                 {
                     transform.LookAt(coll.gameObject.transform);
