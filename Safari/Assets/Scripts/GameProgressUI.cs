@@ -13,9 +13,9 @@ public class GameProgressUI : MonoBehaviour
         var tracker = GameProgressTracker.Instance;
         if (tracker == null) return;
 
-        visitorsText.text = $"Látogatók: {tracker.currentVisitors} / {tracker.minVisitors}";
-        herbivoresText.text = $"Növényevők: {tracker.currentHerbivores} / {tracker.minHerbivores}";
-        carnivoresText.text = $"Ragadozók: {tracker.currentCarnivores} / {tracker.minCarnivores}";
-        moneyText.text = $"Pénz: {tracker.currentMoney} / {tracker.minMoney}";
+        visitorsText.text = $"Visitors: {tracker.currentVisitors} / {tracker.minVisitors}";
+        herbivoresText.text = $"Herbivores: {tracker.currentHerbivores} / {tracker.minHerbivores}";
+        carnivoresText.text = $"Carnivores: {tracker.currentCarnivores} / {tracker.minCarnivores}";
+        moneyText.text = $"Income: {tracker.currentMoney} / {tracker.minMoney}";
     }
 }
