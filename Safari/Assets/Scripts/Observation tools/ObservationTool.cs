@@ -14,7 +14,7 @@ namespace Assets.Scripts.Observation_tools
         private bool active = false;
 
 
-        private void Awake()
+        protected virtual void Awake()
         {
             CreateDetector();
         }

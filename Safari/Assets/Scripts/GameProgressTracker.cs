@@ -21,6 +21,8 @@ public class GameProgressTracker : MonoBehaviour
     public int currentMoney;
     public int currentAnimals;
 
+    public int currentRating = 3;
+
     [Header("Játékvégi UI panelek")]
     public GameObject gameOverPanel;
     public GameObject gameWinPanel;
@@ -142,4 +144,20 @@ public class GameProgressTracker : MonoBehaviour
         currentCarnivores = carnivores;
         currentMoney = money;
     }
+
+    public void SetParkRating(int rating)
+    {
+        currentRating = rating;
+        Debug.Log($"[GameProgressTracker] Park rating set to {rating}");
+
+        if (ParkRatingUI.Instance == null)
+        {
+            Debug.LogWarning("[GameProgressTracker] ParkRatingUI.Instance is null!");
+        }
+        else
+        {
+            ParkRatingUI.Instance.UpdateRatingDisplay(rating);
+        }
+    }
+
 }
