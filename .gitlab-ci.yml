@@ -19,7 +19,7 @@ variables:
 image: $IMAGE:$UNITY_VERSION-base-$IMAGE_VERSION
 
 get-unity-version:
-  image: $IMAGE:$UNITY_VERSION-base-$IMAGE_VERSION
+  image: alpine
   stage: prepare
   variables:
     GIT_DEPTH: 1
@@ -196,7 +196,7 @@ build-StandaloneWindows64:
 #  needs: ["build-ios-xcode"]
 
 pages:
-  image: $IMAGE:$UNITY_VERSION-base-$IMAGE_VERSION
+  image: alpine:latest
   stage: deploy
   script:
     - mv "$UNITY_DIR/Builds/WebGL/${BUILD_NAME}" public
