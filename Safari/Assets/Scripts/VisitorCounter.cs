@@ -33,6 +33,6 @@ public class VisitorCounter : MonoBehaviour
     private void UpdateDisplay()
     {
         if (counterText != null)
-            counterText.text = $"{count}";
+            counterText.text = $"Visitor Count: {count}";
     }
 }

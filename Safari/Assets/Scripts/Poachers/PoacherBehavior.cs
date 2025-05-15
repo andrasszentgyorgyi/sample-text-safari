@@ -36,7 +36,8 @@ public class PoacherBehavior : MonoBehaviour
 
     void Update()
     {
-
+        if (TimeController.Instance == null || TimeController.Instance.isPaused)
+            return;
 
         if (currentMode == PoacherMode.Hunt)
         {
@@ -61,6 +62,7 @@ public class PoacherBehavior : MonoBehaviour
             }
         }
     }
+
 
 
     private void Roam()
@@ -181,7 +183,7 @@ public class PoacherBehavior : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            if (hit.CompareTag("herbivore") || hit.CompareTag("Carnivore"))
+            if (hit.CompareTag("herbivore") || hit.CompareTag("carnivore"))
             {
                 float dist = Vector3.Distance(transform.position, hit.transform.position);
                 if (dist < closestDistance)

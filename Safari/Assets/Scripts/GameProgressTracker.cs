@@ -21,6 +21,8 @@ public class GameProgressTracker : MonoBehaviour
     public int currentMoney;
     public int currentAnimals;
 
+    public int currentRating = 3;
+
     [Header("Játékvégi UI panelek")]
     public GameObject gameOverPanel;
     public GameObject gameWinPanel;
@@ -47,10 +49,10 @@ private void Awake()
         switch (currentDifficulty)
         {
             case Difficulty.Easy:
-                minVisitors = 10;
-                minHerbivores = 3;
-                minCarnivores = 2;
-                minMoney = 500;
+                minVisitors = 4; //changing temporarily
+                minHerbivores = 1; //ct
+                minCarnivores = 1; //ct
+                minMoney = 10;//changing temporarily
                 break;
             case Difficulty.Medium:
                 minVisitors = 15;
@@ -58,7 +60,7 @@ private void Awake()
                 minCarnivores = 3;
                 minMoney = 750;
                 break;
-            case Difficulty.Hard:
+            case Difficulty.Hard: 
                 minVisitors = 20;
                 minHerbivores = 6;
                 minCarnivores = 4;
@@ -146,4 +148,20 @@ private void Awake()
         currentCarnivores = carnivores;
         currentMoney = money;
     }
+
+    public void SetParkRating(int rating)
+    {
+        currentRating = rating;
+        Debug.Log($"[GameProgressTracker] Park rating set to {rating}");
+
+        if (ParkRatingUI.Instance == null)
+        {
+            Debug.LogWarning("[GameProgressTracker] ParkRatingUI.Instance is null!");
+        }
+        else
+        {
+            ParkRatingUI.Instance.UpdateRatingDisplay(rating);
+        }
+    }
+
 }

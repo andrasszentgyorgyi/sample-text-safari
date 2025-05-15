@@ -444,7 +444,9 @@ GameObject:
   - component: {fileID: 7892433351882116148}
   - component: {fileID: -3275985541035609368}
   - component: {fileID: 3937417331120430641}
-  - component: {fileID: 7874418912790463684}
+  - component: {fileID: 5024653338450636314}
+  - component: {fileID: 5952231935751355129}
+  - component: {fileID: 6705970740981425530}
   m_Layer: 0
   m_Name: Jeep
   m_TagString: Drone
@@ -533,7 +535,28 @@ MonoBehaviour:
   travelDirection: 0
   speed: 3
   isParked: 0
---- !u!114 &7874418912790463684
+--- !u!135 &5024653338450636314
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7396235550670859596}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 1.52, z: 0}
+--- !u!114 &5952231935751355129
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -545,8 +568,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b2fae6468f1b429a260aa7dad9dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectionRadious: 20
-  detectionYOffset: 0
+  detectionRadious: 30
+  detectionYOffset: -5
+--- !u!114 &6705970740981425530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7396235550670859596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9d1dff89d120dc42ac176d9949746ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detectionRadious: 30
+  detectionYOffset: -5
+  showRadiusDebug: 0
 --- !u!1 &7972409341105260171
 GameObject:
   m_ObjectHideFlags: 0
