@@ -37,6 +37,7 @@ public class MoneyManager : MonoBehaviour
         {
             currentMoney -= amount;
             UpdateMoneyUI();
+            TimeController.Instance.isPaused = false;
             return true;
         }
         return false;

@@ -46,7 +46,6 @@ public class TimeController : MonoBehaviour
         float delta = Time.deltaTime * (int)currentSpeed;
         timeAccumulator += delta;
 
-
         while (timeAccumulator >= realSecondsPerGameHour)
         {
             gameHours++;
@@ -59,27 +58,29 @@ public class TimeController : MonoBehaviour
                 gameHours = 0f;
                 day++;
 
-                if (day % 7 == 1)
-                    week++;
-                    GameProgressTracker.Instance.EvaluateMonth();
-                OnMonthPassed?.Invoke();
-
-                if (day % 30 == 0)
+                // Hét váltás minden 7. napon (pl. 8, 15, 22...)
+                if ((day - 1) % 7 == 0 && day != 1)
                 {
-                    //GameProgressTracker.Instance.EvaluateMonth();
+                    week++;
+                }
+
+                // Hónap váltás minden 28. napon
+                if (day % 28 == 0)
+                {
+                    OnMonthPassed?.Invoke();
+                    GameProgressTracker.Instance.EvaluateMonth();
                 }
             }
         }
 
         if (timeDisplayText != null)
         {
-            int month = ((day - 1) / 30) + 1;
-            int weekInMonth = ((day - 1) % 30) / 7 + 1;
+            int month = ((day - 1) / 28) + 1;
+            int weekInMonth = ((day - 1) % 28) / 7 + 1;
             int dayInWeek = ((day - 1) % 7) + 1;
 
-            timeDisplayText.text = $"Hónap: {month}, Hét: {weekInMonth}, Nap: {dayInWeek}, Óra: {Mathf.FloorToInt(gameHours):00}:00";
+            timeDisplayText.text = $"Month: {month}, Week: {weekInMonth}, Day: {dayInWeek}, Hour: {Mathf.FloorToInt(gameHours):00}:00";
         }
-
     }
 
     public void StartClock()
