@@ -124,7 +124,7 @@ public class JeepMover : MonoBehaviour
                 if (observationTool != null)
                     {
                         int count = observationTool.GetSeenAnimalCount();
-                        int rating = Mathf.Clamp(Mathf.CeilToInt(count / 2f), 1, 5); // example: 1–2 animals = 1 star, 9+ = 5 stars
+                        int rating = Mathf.Clamp(Mathf.CeilToInt(count / 1f), 1, 5); // example: 1–2 animals = 1 star, 9+ = 5 stars
                         GameProgressTracker.Instance.SetParkRating(rating);
                         Debug.Log($"Jeep safari ended. Saw {count} animals → park rating set to {rating}.");
                         observationTool.ResetObservation();

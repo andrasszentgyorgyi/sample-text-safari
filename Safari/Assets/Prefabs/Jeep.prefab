@@ -568,7 +568,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b2fae6468f1b429a260aa7dad9dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectionRadious: 20
+  detectionRadious: 30
   detectionYOffset: -5
 --- !u!114 &6705970740981425530
 MonoBehaviour:
@@ -582,7 +582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9d1dff89d120dc42ac176d9949746ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectionRadious: 20
+  detectionRadious: 30
   detectionYOffset: -5
 --- !u!1 &7972409341105260171
 GameObject:
