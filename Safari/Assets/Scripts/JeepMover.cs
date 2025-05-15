@@ -11,6 +11,8 @@ public class JeepMover : MonoBehaviour
     public VisitorSpawner visitorSpawner;
     public JeepManager jeepManager;
 
+    private JeepObservationTool observationTool;
+
 
 
     public RoadConnector.Direction travelDirection;
@@ -47,6 +49,8 @@ public class JeepMover : MonoBehaviour
 
     void Start()
     {
+        observationTool = GetComponent<JeepObservationTool>();
+        if (observationTool != null) observationTool.ResetObservation();
         if (!isParked)
         {
             SetNextRoad();
@@ -117,6 +121,15 @@ public class JeepMover : MonoBehaviour
                 GameProgressTracker.Instance.currentMoney += 100;
                 GameProgressTracker.Instance.currentVisitors -= 4;
                 Debug.Log("+100 pénz a dzsipp indulásáért!");
+                if (observationTool != null)
+                    {
+                        int count = observationTool.GetSeenAnimalCount();
+                        int rating = Mathf.Clamp(Mathf.CeilToInt(count / 1f), 1, 5); // example: 1–2 animals = 1 star, 9+ = 5 stars
+                        GameProgressTracker.Instance.SetParkRating(rating);
+                        Debug.Log($"Jeep safari ended. Saw {count} animals → park rating set to {rating}.");
+                        observationTool.ResetObservation();
+                    }
+
                 passengerCount = 0;
             }
 
