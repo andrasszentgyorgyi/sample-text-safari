@@ -66,7 +66,7 @@ public class BuildingSystem : MonoBehaviour
 
             objectToPlace = null;
         }
-        else if (Input.GetKeyDown(KeyCode.Escape))
+        else if (Input.GetMouseButtonDown(1))
         {
             Destroy(objectToPlace.gameObject);
             objectToPlace = null;
