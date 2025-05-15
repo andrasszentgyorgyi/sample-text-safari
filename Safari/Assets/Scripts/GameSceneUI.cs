@@ -9,7 +9,7 @@ public class GameSceneUI : MonoBehaviour
     {
         if (GameManager.Instance != null)
         {
-            playerNameText.text = "Játékos: " + GameManager.Instance.PlayerName;
+            playerNameText.text = GameManager.Instance.PlayerName;
         }
     }
 }
