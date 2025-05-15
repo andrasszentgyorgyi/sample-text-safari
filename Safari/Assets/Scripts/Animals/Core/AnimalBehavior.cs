@@ -46,6 +46,11 @@ public class AnimalBehavior : MonoBehaviour
 
     void Update()
     {
+        if (TimeController.Instance.isPaused)
+        {
+            return;
+        }
+
         if (currentState == AnimalState.SeekingFood && huntTarget != null)
         {
             MoveTo = huntTarget.position;
