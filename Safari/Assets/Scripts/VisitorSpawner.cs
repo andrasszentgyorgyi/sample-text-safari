@@ -29,7 +29,11 @@ public class VisitorSpawner : MonoBehaviour
                 yield return null;
             }
 
-            float delay = baseSpawnInterval / (int)TimeController.Instance.currentSpeed;
+            int rating = GameProgressTracker.Instance.currentRating;
+            float ratingBoost = 1f + (rating - 1) * 0.3f; // Rating 1 → 1.0x, Rating 5 → 2.2x
+            float delay = (baseSpawnInterval / ratingBoost) / (int)TimeController.Instance.currentSpeed;
+
+
             yield return new WaitForSeconds(delay);
 
             if (visitorQueue.Count >= maxVisitors) continue;
