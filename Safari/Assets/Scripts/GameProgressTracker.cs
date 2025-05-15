@@ -29,16 +29,20 @@ public class GameProgressTracker : MonoBehaviour
 
     private int consecutiveValidMonths = 0;
 
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        ApplyDifficultySettings();
+private void Awake()
+{
+    if (Instance == null) Instance = this;
 
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
-        if (gameWinPanel != null)
-            gameWinPanel.SetActive(false);
-    }
+    if (GameManager.Instance != null)
+        currentDifficulty = GameManager.Instance.Difficulty;
+
+    ApplyDifficultySettings();
+
+    if (gameOverPanel != null)
+        gameOverPanel.SetActive(false);
+    if (gameWinPanel != null)
+        gameWinPanel.SetActive(false);
+}
 
     private void ApplyDifficultySettings()
     {
@@ -132,9 +136,9 @@ public class GameProgressTracker : MonoBehaviour
     }
 
     public void ReturnToMenu()
-    {
+    {   
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Main Menu"); // ha más a menü jeleneted neve, írd át
+        SceneManager.LoadScene("Main Menu");
     }
 
     public void SetStats(int visitors, int herbivores, int carnivores, int money)
