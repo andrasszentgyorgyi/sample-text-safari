@@ -11,7 +11,8 @@ public class JeepObservationTool : ObservationTool
     {
         base.Awake();
         jeep = GetComponent<JeepMover>();
-        ShowRadious();
+        HideRadious(); // Hide the radius by default
+        //ShowRadious(); -- Uncomment if you want to show the radius in the editor
         Debug.Log("[JeepObservationTool] Awake called. Jeep assigned: " + (jeep != null));
     }
 

@@ -584,6 +584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectionRadious: 30
   detectionYOffset: -5
+  showRadiusDebug: 0
 --- !u!1 &7972409341105260171
 GameObject:
   m_ObjectHideFlags: 0
